@@ -13,6 +13,7 @@ window.MAMANBOL_CHAT_ENDPOINT = "/api/chat";
 document.addEventListener("DOMContentLoaded", initMamanBol);
 
 function initMamanBol() {
+  setupVisualMedia();
   setCurrentYear();
   setupServerTestHistory();
   setupShopAndInstitutions();
@@ -86,7 +87,8 @@ async function setupShopAndInstitutions() {
       visible.forEach((book) => {
         const card = document.createElement("article");
         card.className = "shop-card";
-        card.innerHTML = `<div class="book-cover"><span>${escapeHtml(book.coverText || book.title.slice(0, 28))}</span></div><p class="eyebrow">${escapeHtml(book.category)}</p><h2>${escapeHtml(book.title)}</h2><p>${escapeHtml(book.author)}</p><p>${escapeHtml(book.description)}</p><strong>${Number(book.price).toLocaleString("kk-KZ")} ₸</strong><p>${book.format === "ebook" ? "Электронды формат" : `Қоймада: ${book.stock}`}</p>`;
+        const coverVariant = ["lavender", "blue", "green", "amber", "rose", "ink"][Number(book.id || 0) % 6];
+        card.innerHTML = `<div class="book-cover book-cover-${coverVariant}" role="img" aria-label="${escapeHtml(book.title)} — бейтарап кітап мұқабасының дизайны"><span class="book-cover-kicker">MAMANBOL КІТАПХАНАСЫ</span><strong>${escapeHtml(book.coverText || book.title.slice(0, 28))}</strong><small>${escapeHtml(book.author)}</small></div><p class="eyebrow">${escapeHtml(book.category)}</p><h2>${escapeHtml(book.title)}</h2><p>${escapeHtml(book.author)}</p><p>${escapeHtml(book.description)}</p><strong>${Number(book.price).toLocaleString("kk-KZ")} ₸</strong><p>${book.format === "ebook" ? "Электронды формат" : `Қоймада: ${book.stock}`}</p>`;
         const button = document.createElement("button");
         button.type = "button";
         button.className = "button button-primary";
@@ -118,10 +120,16 @@ async function setupShopAndInstitutions() {
       const response = await fetch("/api/institutions", { credentials: "same-origin" });
       const { institutions, programs } = await response.json();
       institutionGrid.replaceChildren();
-      institutions.forEach((institution) => {
+      const institutionImages = [
+        ["institution-almaty.webp", "Негізгі кампус ғимаратының бейтарап университет көрінісі"],
+        ["institution-astana.webp", "Заманауи оқу ғимаратының архитектуралық көрінісі"],
+        ["institution-campus.webp", "Алаңды және кампус ғимараттарын көрсететін университет көрінісі"]
+      ];
+      institutions.forEach((institution, index) => {
         const card = document.createElement("article");
         card.className = "institution-card";
-        card.innerHTML = `<p class="eyebrow">${institution.city}</p><h2>${escapeHtml(institution.name)}</h2><p>${escapeHtml(institution.description)}</p>`;
+        const image = institutionImages[index % institutionImages.length];
+        card.innerHTML = `<div class="institution-card-media"><img src="assets/images/${image[0]}" alt="${escapeHtml(institution.name)} — ${image[1]}" width="900" height="650" loading="lazy" decoding="async"></div><p class="eyebrow">${institution.city}</p><h2>${escapeHtml(institution.name)}</h2><p>${escapeHtml(institution.description)}</p>`;
         const related = programs.filter((program) => program.institutionId === institution.id);
         if (related.length) {
           const list = document.createElement("ul");
@@ -172,6 +180,93 @@ function updateShopCartCount() {
 
 async function syncShopCartToServer(cart) {
   await syncApi("PUT", "/api/cart", { items: cart });
+}
+
+function setupVisualMedia() {
+  const careerImages = {
+    it: ["profession-it.webp", "Компьютер алдында бағдарламалаумен айналысып жатқан маман"],
+    medicine: ["profession-medicine.webp", "Заманауи емдеу бөлімінде дәрігер маманы"],
+    business: ["profession-business.webp", "Жиналыста қаржылық және маркетингтік талдау жасап отырған маман"],
+    education: ["profession-education.webp", "Оқушыларға сабақты түсіндіріп отырған мұғалім"],
+    creative: ["profession-design.webp", "Графикалық интерфейс жобалап отырған веб-дизайнер"],
+    engineering: ["profession-engineering.webp", "Инженерлік техникалық жобамен жұмыс істеп отырған маман"]
+  };
+
+  document.querySelectorAll(".career-card[data-career]").forEach((card) => {
+    const data = careerImages[card.dataset.career];
+    if (!data) return;
+    const media = document.createElement("div");
+    media.className = "career-card-media";
+    media.innerHTML = `<img src="assets/images/${data[0]}" alt="${data[1]}" width="900" height="650" loading="lazy" decoding="async">`;
+    card.prepend(media);
+  });
+
+  const testImages = {
+    career: ["test-interest.webp", "Әртүрлі мамандық бағыттарын зерттеп отырған студент"],
+    strengths: ["test-personality.webp", "Өз күші мен жұмыс стилін ойластырып отырған жас адам"],
+    "work-style": ["test-communication.webp", "Командада ынтымақтаса жұмыс істеп жатқан адамдар"],
+    personality: ["test-personality.webp", "Өзіндік ерекшеліктерін зерделеген жас адамның портреті"],
+    logic: ["test-logic.webp", "Логикалық фигуралар мен цифрлық басқатырғыштар"],
+    creativity: ["test-creativity.webp", "Сурет және визуалды дизайн жасап отырған адам"],
+    it: ["test-it.webp", "Компьютерде код жазып жатқан IT маманы"],
+    medicine: ["test-medicine.webp", "Медицина құралдары мен емдеу процестері"],
+    business: ["test-business.webp", "Бизнес жоспары мен қаржылық кестелер талданып жатқан кездесу"],
+    communication: ["test-communication.webp", "Жұпта өзін түсінікті жеткізіп тұрған адамдар"],
+    leadership: ["test-leadership.webp", "Команданы жоспармен басқарған көшбасшы"],
+    "career-fit": ["test-interest.webp", "Мамандықтар мен оқу бағыттарын салыстырып отырған жас түлек"]
+  };
+
+  document.querySelectorAll(".test-card").forEach((card) => {
+    const button = card.querySelector("[data-start-test]");
+    const data = button ? testImages[button.dataset.startTest] : null;
+    if (!data) return;
+    const media = document.createElement("div");
+    media.className = "test-card-media";
+    media.innerHTML = `<img src="assets/images/${data[0]}" alt="${data[1]}" width="900" height="650" loading="lazy" decoding="async">`;
+    card.prepend(media);
+  });
+
+  const lessonImages = {
+    "lesson-1": ["lesson-career.webp", "Мамандықтар мен жұмыс міндеттерін зерттеу сабағы"],
+    "lesson-2": ["lesson-skills.webp", "Жеке қабілеттер мен дағдыларды анықтау сабағы"],
+    "lesson-3": ["lesson-plan.webp", "Қағаз жоспар мен мақсаттар кестесін құру"]
+  };
+  document.querySelectorAll(".lesson-card").forEach((card) => {
+    const data = lessonImages[card.id];
+    if (!data) return;
+    const old = card.querySelector(".lesson-image");
+    if (!old) return;
+    const media = document.createElement("a");
+    media.className = "lesson-image lesson-image-photo";
+    media.href = `#${card.id}`;
+    media.setAttribute("aria-label", data[1]);
+    media.innerHTML = `<img src="assets/images/${data[0]}" alt="${data[1]}" width="900" height="650" loading="lazy" decoding="async"><span class="lesson-duration">${old.querySelector(".lesson-duration")?.textContent || ""}</span>`;
+    old.replaceWith(media);
+  });
+
+  const articleImages = {
+    "article-1": ["article-career.webp", "Мамандық таңдауда сұрақтар мен мақсаттарды талқылау"],
+    "article-2": ["article-professions.webp", "Әртүрлі мамандықтармен танысатын жас мамандық таңдаушылар"],
+    "article-3": ["article-opportunities.webp", "Оқу және шәкіртақы мүмкіндіктерін тексеріп отырған студенттер"]
+  };
+  document.querySelectorAll(".news-card").forEach((card) => {
+    const data = articleImages[card.id];
+    if (!data) return;
+    const old = card.querySelector(".news-image");
+    if (!old) return;
+    const media = document.createElement("div");
+    media.className = "news-image news-image-photo";
+    media.innerHTML = `<img src="assets/images/${data[0]}" alt="${data[1]}" width="900" height="650" loading="lazy" decoding="async">`;
+    old.replaceWith(media);
+  });
+
+  document.querySelectorAll("img").forEach((image) => {
+    image.addEventListener("error", () => {
+      if (image.dataset.fallbackApplied) return;
+      image.dataset.fallbackApplied = "true";
+      image.src = "assets/images/university-campus.webp";
+    }, { once: true });
+  });
 }
 
 function setupTheme() {
