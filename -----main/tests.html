@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fc">
+  <meta name="description" content="MamanBol мамандық тесттері және жеке даму жоспары.">
+  <title>Тесттер мен жоспар — MamanBol</title>
+  <link rel="icon" type="image/svg+xml" href="mamanbol-icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Негізгі бөлімге өту</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="MamanBol басты беті">
+        <span class="logo-mark" aria-hidden="true"><img src="mamanbol-icon.svg" alt=""></span>
+        <span>Maman<span class="logo-accent">Bol</span></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Мәзірді ашу" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button>
+      <nav class="main-nav" id="mainNav" aria-label="Негізгі мәзір">
+        <a href="tests.html" aria-current="page">Тесттер</a>
+        <a href="careers.html">Мамандықтар</a>
+        <a href="lessons.html">Сабақтар</a>
+        <a href="articles.html">Мақалалар</a>
+        <a href="profile.html">Профиль</a>
+      </nav>
+      <div class="header-actions">
+        <a class="button button-ghost" href="profile.html">Профиль</a>
+        <a class="button button-primary" href="index.html">Басты бет</a>
+      </div>
+    </div>
+  </header>
+  <nav class="breadcrumbs container" aria-label="Нан үгіндісі">
+    <ol>
+      <li><a href="index.html">Басты бет</a></li>
+      <li aria-current="page">Тесттер</li>
+    </ol>
+  </nav>
+
+  <main id="main">
+    <section class="section section-tinted">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">1-КЕЗЕҢ · ӨЗІҢДІ ЗЕРТТЕ</p>
+          <h1 class="page-title">Қандай бағыттар саған қызық?</h1>
+          <p>Тест бір ғана дұрыс жауапты немесе болашақ мамандықты анықтамайды. Нәтижені қызығушылығыңды әрі қарай зерттеуге арналған бастапқы ой ретінде қабылда.</p>
+        </div>
+        <div class="test-grid">
+          <article class="test-card">
+            <div class="test-card-top"><span class="test-icon" aria-hidden="true">01</span><span class="badge">Қызығушылық</span></div>
+            <h2>Саған қай бағыт жақын?</h2>
+            <p>Қандай істер мен тапсырмалар сені қызықтыратынын зертте.</p>
+            <div class="test-meta"><span>10 сұрақ</span><span>Артқа қайтуға болады</span></div>
+            <button class="button button-primary button-full" type="button" data-start-test="career">Тестті бастау</button>
+          </article>
+          <article class="test-card">
+            <div class="test-card-top"><span class="test-icon" aria-hidden="true">02</span><span class="badge badge-soft">Қабілет</span></div>
+            <h2>Сенің күшті қырларың</h2>
+            <p>Қандай тапсырмаларды орындағанда өзіңді жақсы сезінетініңді ойлан.</p>
+            <div class="test-meta"><span>10 сұрақ</span><span>Өзіндік бағалау</span></div>
+            <button class="button button-primary button-full" type="button" data-start-test="strengths">Тестті бастау</button>
+          </article>
+          <article class="test-card">
+            <div class="test-card-top"><span class="test-icon" aria-hidden="true">03</span><span class="badge badge-soft">Жұмыс стилі</span></div>
+            <h2>Қалай жұмыс істегенді ұнатасың?</h2>
+            <p>Команда, жеке жұмыс және жоспарлау туралы қалауыңды байқа.</p>
+            <div class="test-meta"><span>10 сұрақ</span><span>Өз қарқыныңмен</span></div>
+            <button class="button button-primary button-full" type="button" data-start-test="work-style">Тестті бастау</button>
+          </article>
+        </div>
+        <button class="button button-outline resume-quiz-button" id="resumeQuizButton" type="button" hidden>Жалғастыру</button>
+        <p class="section-footnote">Аяқталмаған тест пен нәтижелер осы браузерде ғана сақталады. Бұл — қызығушылықты зерттеу құралы, диагноз емес.</p>
+        <p class="section-footnote">Бұл тесттер кәсіби диагноз емес. Нәтиже мамандықты таңдаудың орнына шешім қабылдамайды және нақты қабілетті өлшемейді.</p>
+      </div>
+    </section>
+
+    <section class="section" id="interest-map">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">ҚЫЗЫҒУШЫЛЫҚ КАРТАСЫ</p>
+          <h2>Пәндерің мен істеріңді таңда</h2>
+          <p>Өзгерткен сайын картаны қайта есептеуге болады.</p>
+        </div>
+        <form id="interestMapForm" class="interest-map-form">
+          <fieldset>
+            <legend>Қай пәндер саған қызық?</legend>
+            <label><input type="checkbox" name="interest" value="math"> Математика</label>
+            <label><input type="checkbox" name="interest" value="biology"> Биология және жаратылыстану</label>
+            <label><input type="checkbox" name="interest" value="languages"> Тілдер мен әдебиет</label>
+            <label><input type="checkbox" name="interest" value="informatics"> Информатика</label>
+            <label><input type="checkbox" name="interest" value="arts"> Өнер және дизайн</label>
+            <label><input type="checkbox" name="interest" value="society"> Тарих және қоғамтану</label>
+          </fieldset>
+          <fieldset>
+            <legend>Қандай іспен айналысқан ұнайды?</legend>
+            <label><input type="checkbox" name="interest" value="helping"> Адамдарға көмектесу немесе үйрету</label>
+            <label><input type="checkbox" name="interest" value="making"> Бір нәрсе құрастыру не жөндеу</label>
+            <label><input type="checkbox" name="interest" value="creating"> Сурет, мәтін немесе видео жасау</label>
+            <label><input type="checkbox" name="interest" value="planning"> Істі жоспарлау және ұйымдастыру</label>
+            <label><input type="checkbox" name="interest" value="investigating"> Себебін зерттеу, сұраққа жауап іздеу</label>
+          </fieldset>
+          <button class="button button-primary" type="submit">Картамды жаңарту</button>
+        </form>
+        <div id="interestMapResults" class="interest-map-results" aria-live="polite"><p>Қызығушылықтарды таңда.</p></div>
+      </div>
+    </section>
+
+    <section class="section section-tinted" id="development-plan">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">4-КЕЗЕҢ · ӘРЕКЕТ ЖОСПАРЫ</p>
+          <h2>Келесі қадамдарды жоспарла</h2>
+          <p>Жоспар тест нәтижесінен кейін ұсынылады. Оны өзгертуге немесе басқа бағыт таңдауға болады.</p>
+        </div>
+        <div class="plan-controls">
+          <label for="planDirection">Зерттейтін бағыт</label>
+          <select id="planDirection">
+            <option value="">Әзірше нақты бағыт таңдамадым</option>
+            <option value="people">Адамдармен жұмыс</option>
+            <option value="creative">Шығармашылық</option>
+            <option value="technology">Технология</option>
+            <option value="analysis">Талдау және зерттеу</option>
+            <option value="organize">Ұйымдастыру</option>
+            <option value="practical">Практикалық жұмыс</option>
+          </select>
+          <label for="planWeeks">Ұзақтығы</label>
+          <select id="planWeeks"><option value="2">2 апта</option><option value="4">4 апта</option></select>
+          <button class="button button-primary" id="generatePlan" type="button">Жоспар құру / жаңарту</button>
+        </div>
+        <form id="addPlanStepForm" class="plan-add-form">
+          <label for="customPlanStep">Жеке қадам</label>
+          <input id="customPlanStep" name="step" maxlength="160" placeholder="Қосымша әрекетіңді жаз">
+          <button class="button button-outline" type="submit">Қадам қосу</button>
+        </form>
+        <div id="developmentPlanList" class="development-plan-list"><p>Тест өтіп, жоспарыңды баста.</p></div>
+        <div id="planProgress" class="plan-progress" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="modal quiz-modal" id="quizDialog" aria-labelledby="quizTitle">
+    <div class="modal-inner">
+      <button class="modal-close" type="button" data-close-dialog aria-label="Терезені жабу">×</button>
+      <p class="eyebrow">ӨЗІҢДІ ЗЕРТТЕ</p>
+      <h2 id="quizTitle">Тест сұрағы</h2>
+      <p id="quizProgress" aria-live="polite"></p>
+      <form id="quizForm">
+        <fieldset class="quiz-options"><legend>Бір жауапты таңда:</legend></fieldset>
+        <div class="quiz-actions">
+          <button class="button button-outline" id="quizBack" type="button" disabled>Артқа</button>
+          <button class="button button-outline" id="quizLater" type="button">Кейін жалғастыру</button>
+          <button class="button button-primary" id="quizNext" type="submit">Жалғастыру</button>
+        </div>
+      </form>
+      <div class="quiz-result" id="quizResult" hidden aria-live="polite">
+        <span class="quiz-result-icon" aria-hidden="true">✓</span>
+        <h3>Тест нәтижесі</h3>
+        <div id="quizResultText"></div>
+        <p class="quiz-result-note">Нәтиже мен ұпайлар осы браузерде сақталады; серверлік аккаунтқа жіберілмейді.</p>
+        <div class="quiz-actions">
+          <button class="button button-outline" type="button" data-close-dialog>Жабу</button>
+          <button class="button button-outline" id="quizRetake" type="button">Қайта өту</button>
+          <button class="button button-primary" id="quizPlanButton" type="button">Жоспарды қарау</button>
+          <a class="button button-outline" href="profile.html">Профильден көру</a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+  <footer class="site-footer">
+    <div class="container footer-bottom"><a href="index.html">MamanBol</a><p>Нәтижелер мен жоспар осы браузерде ғана сақталады.</p></div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fc">
+  <meta name="description" content="Мамандықтар каталогы, іздеу, сүзу және салыстыру — MamanBol.">
+  <title>Мамандықтар — MamanBol</title>
+  <link rel="icon" type="image/svg+xml" href="mamanbol-icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Негізгі бөлімге өту</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="MamanBol басты беті"><span class="logo-mark" aria-hidden="true"><img src="mamanbol-icon.svg" alt=""></span><span>Maman<span class="logo-accent">Bol</span></span></a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Мәзірді ашу" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button>
+      <nav class="main-nav" id="mainNav" aria-label="Негізгі мәзір">
+        <a href="tests.html">Тесттер</a><a href="careers.html" aria-current="page">Мамандықтар</a><a href="lessons.html">Сабақтар</a><a href="articles.html">Мақалалар</a><a href="profile.html">Профиль</a>
+      </nav>
+      <div class="header-actions"><a class="button button-ghost" href="profile.html">Профиль</a><a class="button button-primary" href="tests.html">Тесттер</a></div>
+    </div>
+  </header>
+  <nav class="breadcrumbs container" aria-label="Нан үгіндісі">
+    <ol>
+      <li><a href="index.html">Басты бет</a></li>
+      <li aria-current="page">Мамандықтар</li>
+    </ol>
+  </nav>
+  <main id="main">
+    <section class="section section-tinted">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">4-КЕЗЕҢ · БІРНЕШЕ НҰСҚАНЫ ҚАРА</p>
+          <h1 class="page-title">Мамандықтар каталогы</h1>
+          <p>Іздеп, бағыт бойынша сүз. Мұнда сипаттамалар таныстыруға арналған; ресми дереккөзбен расталған талаптар мен жалақы берілмейді.</p>
+        </div>
+        <div class="catalog-controls">
+          <label for="careerSearch">Мамандық іздеу</label>
+          <input id="careerSearch" type="search" placeholder="Мысалы, инженер немесе медицина">
+          <label for="careerFilter">Бағыт</label>
+          <select id="careerFilter">
+            <option value="">Барлық бағыт</option>
+            <option value="people">Адамдармен жұмыс</option>
+            <option value="creative">Шығармашылық</option>
+            <option value="technology">Технология</option>
+            <option value="organize">Ұйымдастыру және талдау</option>
+          </select>
+          <button class="button button-outline" id="showFavoritesOnly" type="button" aria-pressed="false">Тек сақталғандар</button>
+        </div>
+        <div class="career-grid career-catalog-grid" id="careerCatalog">
+          <button class="career-card" type="button" aria-haspopup="dialog" aria-controls="careerDialog" data-career="it" data-directions="technology organize" data-search="it технология бағдарламашы дизайнер деректер" data-favorite-key="it">
+            <span class="career-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></span><h2>IT және технология</h2><span>Бағдарламалау, интерфейс, деректер</span><span class="catalog-professions">Бағдарламашы · UX/UI дизайнер · Деректер талдаушы</span>
+          </button>
+          <button class="career-card" type="button" aria-haspopup="dialog" aria-controls="careerDialog" data-career="medicine" data-directions="people technology" data-search="медицина дәрігер зертханашы фармацевт" data-favorite-key="medicine">
+            <span class="career-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-8-4.4-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.6-8 11-8 11z"/><path d="M8 12h8m-4-4v8"/></svg></span><h2>Медицина</h2><span>Денсаулық, диагностика, зерттеу</span><span class="catalog-professions">Дәрігер · Зертханашы · Фармацевт</span>
+          </button>
+          <button class="career-card" type="button" aria-haspopup="dialog" aria-controls="careerDialog" data-career="business" data-directions="organize people" data-search="бизнес қаржы маркетолог жоба үйлестіруші" data-favorite-key="business">
+            <span class="career-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V9m5 11V4m6 16v-7m5 7V7M2 20h20"/></svg></span><h2>Бизнес және қаржы</h2><span>Жоспарлау, экономика, маркетинг</span><span class="catalog-professions">Маркетолог · Қаржы маманы · Жоба үйлестіруші</span>
+          </button>
+          <button class="career-card" type="button" aria-haspopup="dialog" aria-controls="careerDialog" data-career="education" data-directions="people creative" data-search="білім ғылым мұғалім зерттеуші оқыту" data-favorite-key="education">
+            <span class="career-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 9 9-5 9 5-9 5-9-5zm3 2v5c3 3 9 3 12 0v-5"/></svg></span><h2>Білім және ғылым</h2><span>Оқыту, зерттеу, материал жасау</span><span class="catalog-professions">Мұғалім · Ғылыми қызметкер · Оқу материалын әзірлеуші</span>
+          </button>
+          <button class="career-card" type="button" aria-haspopup="dialog" aria-controls="careerDialog" data-career="creative" data-directions="creative people" data-search="шығармашылық дизайн иллюстратор медиа" data-favorite-key="creative">
+            <span class="career-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h1a2 2 0 0 0 1.5-3.3 1.6 1.6 0 0 1 1.2-2.7H18a3 3 0 0 0 3-3c0-5-4-9-9-9z"/><path d="M7.5 10h.01M10 7h.01M15 7h.01"/></svg></span><h2>Шығармашылық</h2><span>Дизайн, өнер, медиа</span><span class="catalog-professions">Графикалық дизайнер · Иллюстратор · Медиа маман</span>
+          </button>
+          <button class="career-card" type="button" aria-haspopup="dialog" aria-controls="careerDialog" data-career="engineering" data-directions="technology organize" data-search="инженерия құрылыс робототехника энергетик" data-favorite-key="engineering">
+            <span class="career-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 6 18 2l4 4-4 4m-4-4-9 9m-3 7 5-1 9-9-4-4-9 9-1 5z"/></svg></span><h2>Инженерия</h2><span>Техникалық жүйелер және жобалау</span><span class="catalog-professions">Құрылыс инженері · Робототехника инженері · Энергетик</span>
+          </button>
+        </div>
+        <p id="careerCatalogEmpty" class="empty-state" hidden>Сұрауыңа сай мамандық табылмады. Іздеу сөзін немесе сүзгіні өзгертіп көр.</p>
+      </div>
+    </section>
+    <section class="section" id="career-compare">
+      <div class="container">
+        <div class="section-heading"><p class="eyebrow">САЛЫСТЫРУ</p><h2>Бірнеше мамандықты қатар қара</h2><p>Мамандық міндеттері бойынша жалпы ақпарат; ресми оқу деректері қосылмаған.</p></div>
+        <div class="compare-controls">
+          <label for="compareCareerSelect">Мамандық таңда</label><select id="compareCareerSelect"><option value="">Мамандықты таңда</option></select>
+          <button class="button button-outline" id="addCompareCareer" type="button">Қосу</button>
+          <button class="button button-primary" id="saveComparison" type="button">Профильге сақтау</button>
+        </div>
+        <div id="careerComparison" class="comparison-table-wrap" aria-live="polite"><p>Екі мамандық таңда.</p></div>
+        <p class="section-footnote">Дереккөз бен тексерілген күні қосылмаған. Бағдарламалар, қабылдау шарттары мен пәндерді оқу орындарының ресми сайтынан тексер.</p>
+      </div>
+    </section>
+    <section class="section section-tinted" id="career-trials">
+      <div class="container">
+        <div class="section-heading"><p class="eyebrow">5-КЕЗЕҢ · БАЙҚАП КӨР</p><h2>Практикалық шағын тапсырмалар</h2><p>Тапсырма — танысуға арналған тәжірибе, қабілеттің қорытындысы емес.</p></div>
+        <div class="trial-grid">
+          <article class="trial-card"><h3>Түсіндіруші</h3><p>Өзің білетін тақырыпты үш қадаммен басқа оқушыға түсіндіретін қысқа нұсқаулық жаз.</p><button class="button button-outline" type="button" data-trial="people">Тапсырманы бастау</button></article>
+          <article class="trial-card"><h3>Идея жасаушы</h3><p>Мектепке арналған хабарға постер не қысқа мәтін ойлап тап.</p><button class="button button-outline" type="button" data-trial="creative">Тапсырманы бастау</button></article>
+          <article class="trial-card"><h3>Зерттеуші</h3><p>Күнделікті мәселенің үш ықтимал себебін жаз және оны қалай тексеруге болатынын ойлан.</p><button class="button button-outline" type="button" data-trial="technology">Тапсырманы бастау</button></article>
+          <article class="trial-card"><h3>Ұйымдастырушы</h3><p>Шағын шараның қадамдарын және қажет ресурстарын жоспарла.</p><button class="button button-outline" type="button" data-trial="organize">Тапсырманы бастау</button></article>
+        </div>
+        <div id="trialReflection" class="trial-reflection" aria-live="polite" hidden></div>
+      </div>
+    </section>
+  </main>
+  <dialog class="modal" id="careerDialog" aria-labelledby="careerDialogTitle">
+    <div class="modal-inner"><button class="modal-close" type="button" data-close-dialog aria-label="Терезені жабу">×</button><p class="eyebrow">МАМАНДЫҚТЫ ЗЕРТТЕ</p><h2 id="careerDialogTitle">Мамандық бағыты</h2><div id="careerDialogContent"></div><p class="modal-note">Бұл жалпы таныстыру материалы. Сипаттамаларда сыртқы дереккөз бен жаңартылған күні жоқ; нақты ақпаратты ресми ұйымдардан тексер.</p><button class="button button-primary" type="button" id="saveCareerButton">☆ Сақтау</button></div>
+  </dialog>
+  <footer class="site-footer"><div class="container footer-bottom"><a href="index.html">MamanBol</a><a href="profile.html">Профиль</a></div></footer>
+</body>
+</html>

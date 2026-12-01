@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta
+    name="description"
+    content="MamanBol — мамандық таңдауға, қабілетіңді анықтауға және болашаққа дайындалуға көмектесетін платформа."
+  >
+  <meta name="theme-color" content="#f7f8fc">
+  <title>MamanBol — болашағыңды таңда</title>
+
+  <link rel="icon" type="image/svg+xml" href="mamanbol-icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Негізгі бөлімге өту</a>
+
+  <!-- Жоғарғы навигация -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="#home" aria-label="MamanBol басты беті">
+        <span class="logo-mark" aria-hidden="true"><img src="mamanbol-icon.svg" alt=""></span>
+        <span>Maman<span class="logo-accent">Bol</span></span>
+      </a>
+
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        type="button"
+        aria-label="Мәзірді ашу"
+        aria-expanded="false"
+        aria-controls="mainNav"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Негізгі мәзір">
+        <a href="tests.html">Тесттер</a>
+        <a href="careers.html">Мамандықтар</a>
+        <a href="lessons.html">Сабақтар</a>
+        <a href="articles.html">Мақалалар</a>
+        <a href="profile.html">Профиль</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="button button-ghost" type="button" data-open-profile>
+          Профиль
+        </button>
+        <button class="button button-ghost" type="button" data-open-auth="login">
+          Кіру
+        </button>
+        <button class="button button-primary" type="button" data-open-auth="register">
+          Тіркелу
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Басты бөлім -->
+    <section class="hero section" id="home">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="eyebrow">ӨЗ ЖОЛЫҢДЫ ТАП</p>
+          <h1>Болашағыңды таңдауға <span>бірге көмектесеміз</span></h1>
+          <p class="hero-description">
+            Қызығушылығың мен қабілетіңді анықта. Саған сай мамандықтарды
+            зерттеп, болашаққа сенімді қадам жаса.
+          </p>
+
+          <div class="hero-actions">
+            <a class="button button-primary button-large" href="tests.html">
+              Тестті бастау
+            </a>
+            <a class="button button-outline button-large" href="careers.html">
+              Мамандықтарды қарау
+            </a>
+          </div>
+
+          <div class="hero-note">
+            <span class="avatar-stack" aria-hidden="true">
+              <span>👩🏻‍🎓</span>
+              <span>👨🏽‍🎓</span>
+              <span>👩🏾‍🎓</span>
+            </span>
+            <span>Мамандық таңдап жүрген оқушыларға арналған</span>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="Мамандық таңдау иллюстрациясы">
+          <div class="hero-card hero-card-main">
+            <span class="hero-emoji" aria-hidden="true">🧭</span>
+            <p class="hero-card-label">Сенің бағытың</p>
+            <h2>Мүмкіндіктерің көп!</h2>
+            <p>Қызығушылығыңды зерттеуден баста</p>
+          </div>
+          <div class="floating-card floating-card-top">
+            <span aria-hidden="true">✨</span>
+            <span>Өзіңді таны</span>
+          </div>
+          <div class="floating-card floating-card-bottom">
+            <span aria-hidden="true">🎯</span>
+            <span>Мақсатыңа жақында</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Қысқаша көрсеткіштер -->
+    <section class="stats-section" aria-label="Платформа туралы">
+      <div class="container stats-grid">
+        <div class="stat-item">
+          <strong>6</strong>
+          <span>толық зерттеуге арналған бағыт</span>
+        </div>
+        <div class="stat-item">
+          <strong>3</strong>
+          <span>кезең-кезеңімен өтетін тест</span>
+        </div>
+        <div class="stat-item">
+          <strong>0 ₸</strong>
+          <span>төлем қосылмаған — бұл демо</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Қалай жұмыс істейді -->
+    <section class="section" id="how-it-works">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">ҮШ ҚАРАПАЙЫМ ҚАДАМ</p>
+          <h2>Өзіңе сай жолды тап</h2>
+          <p>Үлкен шешімді кішкентай қадамдардан баста.</p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-number">01</span>
+            <div class="step-icon" aria-hidden="true">🧠</div>
+            <h3>Өзіңді таны</h3>
+            <p>Қызығушылықтарың мен қабілеттерің туралы тесттерден өт.</p>
+          </article>
+
+          <article class="step-card">
+            <span class="step-number">02</span>
+            <div class="step-icon" aria-hidden="true">🔎</div>
+            <h3>Мамандықтарды зертте</h3>
+            <p>Саған ұсынылған бағыттар мен олардың ерекшеліктерін оқы.</p>
+          </article>
+
+          <article class="step-card">
+            <span class="step-number">03</span>
+            <div class="step-icon" aria-hidden="true">🚀</div>
+            <h3>Әрекетке көш</h3>
+            <p>Сабақтарды қарап, өз жоспарыңды құра баста.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Мамандық таңдау тесттері -->
+    <section class="section section-tinted" id="tests">
+      <div class="container">
+        <div class="section-heading section-heading-row">
+          <div>
+            <p class="eyebrow">ӨЗІҢДІ ЗЕРТТЕ</p>
+            <h2>Мамандық таңдауға арналған тесттер</h2>
+            <p>Тест нәтижесі — өзің туралы көбірек білуге көмектесетін бағдар.</p>
+          </div>
+          <a class="text-link" href="tests.html">Барлық тесттер <span aria-hidden="true">→</span></a>
+        </div>
+
+        <div class="test-grid" id="all-tests">
+          <article class="test-card">
+            <div class="test-card-top">
+              <span class="test-icon" aria-hidden="true">🧭</span>
+              <span class="badge">Танымал</span>
+            </div>
+            <h3>Саған қай бағыт жақын?</h3>
+            <p>Қызығушылықтарыңды анықтап, сәйкес келетін бағыттарды көр.</p>
+            <div class="test-meta">
+              <span>⏱ 5–7 минут</span>
+              <span>❓ 10 сұрақ</span>
+            </div>
+            <button
+              class="button button-primary button-full"
+              type="button"
+              data-start-test="career"
+            >
+              Тестті бастау
+            </button>
+          </article>
+
+          <article class="test-card">
+            <div class="test-card-top">
+              <span class="test-icon" aria-hidden="true">💡</span>
+              <span class="badge badge-soft">Қабілет</span>
+            </div>
+            <h3>Сенің күшті қырларың</h3>
+            <p>Қандай тапсырмалар саған оңай әрі қызық екенін анықта.</p>
+            <div class="test-meta">
+              <span>⏱ 4–6 минут</span>
+              <span>❓ 10 сұрақ</span>
+            </div>
+            <button
+              class="button button-primary button-full"
+              type="button"
+              data-start-test="strengths"
+            >
+              Тестті бастау
+            </button>
+          </article>
+
+          <article class="test-card">
+            <div class="test-card-top">
+              <span class="test-icon" aria-hidden="true">🤝</span>
+              <span class="badge badge-soft">Мінез</span>
+            </div>
+            <h3>Қалай жұмыс істегенді ұнатасың?</h3>
+            <p>Командада ма, өз бетіңше ме — өзіңе ыңғайлы ортаны тап.</p>
+            <div class="test-meta">
+              <span>⏱ 5 минут</span>
+              <span>❓ 10 сұрақ</span>
+            </div>
+            <button
+              class="button button-primary button-full"
+              type="button"
+              data-start-test="work-style"
+            >
+              Тестті бастау
+            </button>
+          </article>
+        </div>
+
+        <button class="button button-outline resume-quiz-button" id="resumeQuizButton" type="button" hidden>Жалғастыру</button>
+        <p class="section-footnote">Аяқталмаған тест пен нәтижелер осы браузерде ғана сақталады. Бұл — қызығушылықты зерттеу құралы, диагноз емес.</p>
+        <p class="section-footnote">
+          Тест нәтижелері мамандықты міндетті түрде таңдауды талап етпейді.
+          Олар тек ойлануға және бағыт табуға көмектеседі.
+        </p>
+      </div>
+    </section>
+
+    <!-- Мамандық бағыттары -->
+    <section class="section" id="careers">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">МҮМКІНДІКТЕР ӘЛЕМІ</p>
+          <h2>Қай бағыт саған қызық?</h2>
+          <p>Әртүрлі салалармен танысып, өзіңе ұнайтындарын белгілеп көр.</p>
+        </div>
+
+        <div class="career-grid">
+          <button class="career-card" type="button" aria-haspopup="dialog" aria-controls="careerDialog" data-career="it">
+            <span class="career-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg></span>
+            <h3>IT және технология</h3>
+            <span>Бағдарламалау, дизайн, деректер</span>
+          </button>
+
+          <button class="career-card" type="button" aria-haspopup="dialog" aria-controls="careerDialog" data-career="medicine">
+            <span class="career-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-8-4.4-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.6-8 11-8 11z"/><path d="M8 12h8m-4-4v8"/></svg></span>
+            <h3>Медицина</h3>
+            <span>Дәрігерлік, зерттеу, денсаулық</span>
+          </button>
+
+          <button class="career-card" type="button" aria-haspopup="dialog" aria-controls="careerDialog" data-career="business">
+            <span class="career-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V9m5 11V4m6 16v-7m5 7V7M2 20h20"/></svg></span>
+            <h3>Бизнес және қаржы</h3>
+            <span>Кәсіпкерлік, экономика, маркетинг</span>
+          </button>
+
+          <button class="career-card" type="button" aria-haspopup="dialog" aria-controls="careerDialog" data-career="education">
+            <span class="career-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 9 9-5 9 5-9 5-9-5zm3 2v5c3 3 9 3 12 0v-5"/></svg></span>
+            <h3>Білім және ғылым</h3>
+            <span>Оқыту, зерттеу, жаңа идеялар</span>
+          </button>
+
+          <button class="career-card" type="button" aria-haspopup="dialog" aria-controls="careerDialog" data-career="creative">
+            <span class="career-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h1a2 2 0 0 0 1.5-3.3 1.6 1.6 0 0 1 1.2-2.7H18a3 3 0 0 0 3-3c0-5-4-9-9-9z"/><path d="M7.5 10h.01M10 7h.01M15 7h.01"/></svg></span>
+            <h3>Шығармашылық</h3>
+            <span>Өнер, медиа, графикалық дизайн</span>
+          </button>
+
+          <button class="career-card" type="button" aria-haspopup="dialog" aria-controls="careerDialog" data-career="engineering">
+            <span class="career-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 6 18 2l4 4-4 4m-4-4-9 9m-3 7 5-1 9-9-4-4-9 9-1 5z"/></svg></span>
+            <h3>Инженерия</h3>
+            <span>Құрылыс, техника, өндіріс</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tinted" id="interest-map">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">ҚЫЗЫҒУШЫЛЫҚ КАРТАСЫ</p>
+          <h2>Пәндерің мен істерің қай бағытқа жақын?</h2>
+          <p>Бірнешеуін таңда. Бұл сәйкестік — зерттеуге арналған идея, қабілетті өлшейтін баға емес.</p>
+        </div>
+        <form id="interestMapForm" class="interest-map-form">
+          <fieldset>
+            <legend>Қай пәндер саған қызық?</legend>
+            <label><input type="checkbox" name="interest" value="math"> Математика</label>
+            <label><input type="checkbox" name="interest" value="biology"> Биология және жаратылыстану</label>
+            <label><input type="checkbox" name="interest" value="languages"> Тілдер мен әдебиет</label>
+            <label><input type="checkbox" name="interest" value="informatics"> Информатика</label>
+            <label><input type="checkbox" name="interest" value="arts"> Өнер және дизайн</label>
+            <label><input type="checkbox" name="interest" value="society"> Тарих және қоғамтану</label>
+          </fieldset>
+          <fieldset>
+            <legend>Қандай іспен айналысқан ұнайды?</legend>
+            <label><input type="checkbox" name="interest" value="helping"> Адамдарға көмектесу немесе үйрету</label>
+            <label><input type="checkbox" name="interest" value="making"> Бір нәрсе құрастыру не жөндеу</label>
+            <label><input type="checkbox" name="interest" value="creating"> Сурет, мәтін немесе видео жасау</label>
+            <label><input type="checkbox" name="interest" value="planning"> Істі жоспарлау және ұйымдастыру</label>
+            <label><input type="checkbox" name="interest" value="investigating"> Себебін зерттеу, сұраққа жауап іздеу</label>
+          </fieldset>
+          <button class="button button-primary" type="submit">Картамды жаңарту</button>
+        </form>
+        <div id="interestMapResults" class="interest-map-results" aria-live="polite">
+          <p>Карта жасау үшін қызықтыратын пәндер мен істерді таңда.</p>
+        </div>
+        <p class="section-footnote">Таңдауларың тек осы браузерде сақталады және кез келген уақытта өзгертіледі.</p>
+      </div>
+    </section>
+
+    <section class="section" id="career-compare">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">НҰСҚАЛАРДЫ САЛЫСТЫР</p>
+          <h2>Мамандық бағыттарын қатар қара</h2>
+          <p>Екіден төртке дейін мамандық қосып, міндеттері мен пайдалы пәндерін салыстыр.</p>
+        </div>
+        <div class="compare-controls">
+          <label for="compareCareerSelect">Салыстыруға мамандық таңда</label>
+          <select id="compareCareerSelect">
+            <option value="">Мамандықты таңда</option>
+          </select>
+          <button class="button button-outline" id="addCompareCareer" type="button">Қосу</button>
+          <button class="button button-primary" id="saveComparison" type="button">Салыстыруды профиліме сақтау</button>
+        </div>
+        <div id="careerComparison" class="comparison-table-wrap" aria-live="polite">
+          <p>Бағыттарды таңдағаннан кейін салыстыру кестесі осында көрінеді.</p>
+        </div>
+        <p class="section-footnote">
+          Оқу жолы бойынша расталған оқу орны не қабылдау талабы берілмейді:
+          ресми бағдарламаларды өзің тексер.           Кестедегі мамандық міндеттері жеке еңбек стандарты емес, қысқаша таныстыру сипаттамасы.
+          Дереккөз бен тексерілген күні әзірге қосылмаған. Салыстыру осы құрылғыдағы профиліңде ғана сақталады.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section-tinted" id="career-trials">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">ШАҒЫН ТӘЖІРИБЕ ЖАСАП КӨР</p>
+          <h2>Мамандық бағыттарын қауіпсіз байқап көр</h2>
+          <p>Бұл қысқа тапсырмалар танысуға арналған. Бір тапсырма адамның қабілетін немесе болашақ мамандығын анықтамайды.</p>
+        </div>
+        <div class="trial-grid">
+          <article class="trial-card">
+            <h3>Түсіндіруші</h3>
+            <p>Өзің жақсы білетін тақырыпты таңдап, оны үш қарапайым қадаммен басқа оқушыға түсіндіретін шағын нұсқаулық жаз.</p>
+            <button class="button button-outline" type="button" data-trial="people">Тапсырманы бастау</button>
+          </article>
+          <article class="trial-card">
+            <h3>Идея жасаушы</h3>
+            <p>Мектептегі бір пайдалы хабарға постер не қысқа мәтін ойлап тап. Кімге арналғанын және қандай ой қалдырғың келетінін белгіле.</p>
+            <button class="button button-outline" type="button" data-trial="creative">Тапсырманы бастау</button>
+          </article>
+          <article class="trial-card">
+            <h3>Зерттеуші</h3>
+            <p>Күнделікті бір қарапайым мәселені таңда. Үш ықтимал себебін жазып, әрқайсысын қалай тексеруге болатынын ұсын.</p>
+            <button class="button button-outline" type="button" data-trial="technology">Тапсырманы бастау</button>
+          </article>
+          <article class="trial-card">
+            <h3>Ұйымдастырушы</h3>
+            <p>Сыныппен бірге өтетін шағын шараға жоспар құр: негізгі қадамдар, қажет заттар және кімнен рұқсат сұрау керегін белгіле.</p>
+            <button class="button button-outline" type="button" data-trial="organize">Тапсырманы бастау</button>
+          </article>
+        </div>
+        <div id="trialReflection" class="trial-reflection" aria-live="polite" hidden></div>
+        <p class="section-footnote">Тапсырма белгілері осы құрылғыда ғана сақталады. Ешқандай нәтиже рейтингке жіберілмейді.</p>
+      </div>
+    </section>
+
+    <section class="section" id="development-plan">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">КЕЛЕСІ ҚАДАМДАР</p>
+          <h2>Өзіңе ыңғайлы даму жоспары</h2>
+          <p>Тесттен кейінгі бағытқа сүйеніп жоспар құрастыр немесе оны өзіңе қарай өзгерт. Міндетті мерзім мен рейтинг жоқ.</p>
+        </div>
+        <div class="plan-controls">
+          <label for="planDirection">Зерттейтін бағыт</label>
+          <select id="planDirection">
+            <option value="">Әзірше нақты бағыт таңдамадым</option>
+            <option value="people">Адамдармен жұмыс</option>
+            <option value="creative">Шығармашылық</option>
+            <option value="technology">Технология</option>
+            <option value="analysis">Талдау және зерттеу</option>
+            <option value="organize">Ұйымдастыру</option>
+            <option value="practical">Практикалық жұмыс</option>
+          </select>
+          <label for="planWeeks">Жоспар ұзақтығы</label>
+          <select id="planWeeks">
+            <option value="2">2 апта</option>
+            <option value="4">4 апта</option>
+          </select>
+          <button class="button button-primary" id="generatePlan" type="button">Жоспар құру / жаңарту</button>
+        </div>
+        <form id="addPlanStepForm" class="plan-add-form">
+          <label for="customPlanStep">Жоспарға өз қадамыңды қос</label>
+          <input id="customPlanStep" name="step" maxlength="160" placeholder="Мысалы: осы саладағы бір адамға сұрақ қою">
+          <button class="button button-outline" type="submit">Қадам қосу</button>
+        </form>
+        <div id="developmentPlanList" class="development-plan-list" aria-live="polite">
+          <p>Жоспарды тест нәтижесінен кейін құрастыр немесе өзіңе алғашқы қадамды қос.</p>
+        </div>
+        <div id="planProgress" class="plan-progress" aria-live="polite"></div>
+        <p class="section-footnote">Жоспар мен прогресс осы құрылғыда сақталады; аккаунтпен синхрондау әлі қосылмаған.</p>
+      </div>
+    </section>
+
+    <!-- Сабақтар -->
+    <section class="section section-tinted" id="lessons">
+      <div class="container">
+        <div class="section-heading section-heading-row">
+          <div>
+            <p class="eyebrow">ҚАДАМ-БА-ҚАДАМ ҮЙРЕН</p>
+            <h2>Пайдалы сабақтар</h2>
+            <p>Мамандық таңдауды және болашаққа дайындалуды үйрен.</p>
+          </div>
+          <a class="text-link" href="lessons.html">Барлық сабақтар <span aria-hidden="true">→</span></a>
+        </div>
+
+        <div class="lesson-grid" id="all-lessons">
+          <article class="lesson-card" id="lesson-1">
+            <a class="lesson-image lesson-image-career" href="#lesson-1" aria-label="Мамандықты қалай зерттеуге болады">
+              <span aria-hidden="true">🔍</span>
+              <span class="lesson-duration">6 минут</span>
+            </a>
+            <div class="lesson-content">
+              <p class="lesson-category">Мамандық таңдау</p>
+              <h3><a href="#lesson-1">Мамандықты қалай зерттеуге болады?</a></h3>
+              <p>Ақпаратты қайдан іздеу және маңызды сұрақтарды қалай қою керек?</p>
+              <a class="text-link" href="#lesson-1">Сабақты ашу →</a>
+            </div>
+          </article>
+
+          <article class="lesson-card" id="lesson-2">
+            <a class="lesson-image lesson-image-skills" href="#lesson-2" aria-label="Қабілеттеріңді қалай байқауға болады">
+              <span aria-hidden="true">🌱</span>
+              <span class="lesson-duration">8 минут</span>
+            </a>
+            <div class="lesson-content">
+              <p class="lesson-category">Өзін-өзі дамыту</p>
+              <h3><a href="#lesson-2">Қабілеттеріңді қалай байқауға болады?</a></h3>
+              <p>Күнделікті істеріңнен өзіңе тән күшті жақтарды іздеп көр.</p>
+              <a class="text-link" href="#lesson-2">Сабақты ашу →</a>
+            </div>
+          </article>
+
+          <article class="lesson-card" id="lesson-3">
+            <a class="lesson-image lesson-image-plan" href="#lesson-3" aria-label="Мақсатқа арналған жоспар құру">
+              <span aria-hidden="true">🗺️</span>
+              <span class="lesson-duration">5 минут</span>
+            </a>
+            <div class="lesson-content">
+              <p class="lesson-category">Жоспарлау</p>
+              <h3><a href="#lesson-3">Мақсатыңа арналған жоспар құр</a></h3>
+              <p>Үлкен мақсатыңды орындауға болатын шағын қадамдарға бөл.</p>
+              <a class="text-link" href="#lesson-3">Сабақты ашу →</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Жаңалықтар -->
+    <section class="section" id="news">
+      <div class="container">
+        <div class="section-heading section-heading-row">
+          <div>
+            <p class="eyebrow">ПАЙДАЛЫ АҚПАРАТ</p>
+            <h2>Жаңалықтар мен мақалалар</h2>
+            <p>Оқу, мамандықтар және оқушыларға арналған мүмкіндіктер туралы.</p>
+          </div>
+          <a class="text-link" href="articles.html">Барлық мақалалар <span aria-hidden="true">→</span></a>
+        </div>
+
+        <div class="news-grid" id="all-news">
+          <article class="news-card" id="article-1" data-news-category="Оқу">
+            <div class="news-image news-image-1" aria-hidden="true">🎓</div>
+            <div class="news-content">
+              <p class="news-date">Жалпы кеңес · Оқу</p>
+              <h3><a href="#article-1">Мамандық таңдағанда қандай сұрақ қою керек?</a></h3>
+              <p>Өзіңе маңызды нәрселерді анықтауға көмектесетін сұрақтар тізімі.</p>
+              <a class="text-link" href="#article-1">Оқу →</a>
+            </div>
+          </article>
+
+          <article class="news-card" id="article-2" data-news-category="Мамандықтар">
+            <div class="news-image news-image-2" aria-hidden="true">💼</div>
+            <div class="news-content">
+              <p class="news-date">Жалпы шолу · Мамандықтар</p>
+              <h3><a href="#article-2">Қазіргі кезде қандай мамандықтар бар?</a></h3>
+              <p>Жаңа салалар мен әртүрлі жұмыс бағыттарына қысқаша шолу.</p>
+              <a class="text-link" href="#article-2">Оқу →</a>
+            </div>
+          </article>
+
+          <article class="news-card" id="article-3" data-news-category="Мүмкіндіктер">
+            <div class="news-image news-image-3" aria-hidden="true">🏆</div>
+            <div class="news-content">
+              <p class="news-date">Қауіпсіздік кеңесі · Мүмкіндіктер</p>
+              <h3><a href="#article-3">Оқу мүмкіндіктерін қалай тексеруге болады?</a></h3>
+              <p>Ұйымдастырушыны, талаптарды және деректерді пайдалану шартын тексер.</p>
+              <a class="text-link" href="#article-3">Оқу →</a>
+            </div>
+          </article>
+        </div>
+        <div class="news-controls" aria-label="Жаңалықтарды іздеу және сүзу">
+          <label class="visually-hidden" for="newsSearch">Жаңалықтарды іздеу</label>
+          <input id="newsSearch" type="search" placeholder="Мақала атауын іздеу...">
+          <label class="visually-hidden" for="newsCategory">Санат бойынша сүзу</label>
+          <select id="newsCategory">
+            <option value="">Барлық санат</option>
+            <option>Оқу</option>
+            <option>Мамандықтар</option>
+            <option>Мүмкіндіктер</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- Жарнама орны -->
+    <section class="section ad-section" id="partners" aria-label="Серіктес ұсыныстары">
+      <div class="container">
+        <div class="ad-placeholder">
+          <div>
+            <p class="eyebrow">СЕРІКТЕСТЕР ҰСЫНАДЫ</p>
+            <h2>Оқуға арналған пайдалы ұсыныстар</h2>
+            <p>Бұл жарнама орнының үлгісі. Қазір серіктес немесе ақылы ұсыныстар көрсетілмейді.</p>
+          </div>
+          <a class="button button-outline" href="#partners">Ұсыныстарды көру</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Пікірлер және пікір қалдыру -->
+    <section class="section section-tinted" id="community">
+      <div class="container community-grid">
+        <div>
+          <p class="eyebrow">ОҚУШЫЛАРДЫҢ ПІКІРІ</p>
+          <h2>Басқалардың тәжірибесімен таныс</h2>
+          <p class="community-intro">
+            Пікір формасы — жергілікті демо: жазба осы браузерде ғана сақталады және сайтқа жарияланбайды.
+          </p>
+
+          <p id="publishedReviewsEmpty" class="empty-state">Жарияланған пікір әзірге жоқ. Жіберілген пікірлер жарияланар алдында тексеріледі.</p>
+        </div>
+
+        <div class="feedback-panel">
+          <p class="eyebrow">ӨЗ ПІКІРІҢДІ ҚАЛДЫР</p>
+          <h3>Саған MamanBol ұнады ма?</h3>
+          <p>Пікірің платформаны жақсартуға көмектеседі.</p>
+
+          <form id="reviewForm" class="form">
+            <label for="reviewName">Атың</label>
+            <input
+              id="reviewName"
+              name="name"
+              type="text"
+              placeholder="Мысалы, Айдана"
+              maxlength="60"
+              required
+            >
+
+            <label for="reviewRating">Бағаң</label>
+            <select id="reviewRating" name="rating" required>
+              <option value="">Бағаны таңда</option>
+              <option value="5">5 — өте жақсы</option>
+              <option value="4">4 — жақсы</option>
+              <option value="3">3 — орташа</option>
+              <option value="2">2 — жақсартуға болады</option>
+              <option value="1">1 — ұнамады</option>
+            </select>
+
+            <label for="reviewText">Пікірің</label>
+            <textarea
+              id="reviewText"
+              name="review"
+              rows="4"
+              placeholder="Өз әсеріңді жаз..."
+              maxlength="500"
+              required
+            ></textarea>
+
+            <button class="button button-primary button-full" type="submit">
+              Пікір жіберу
+            </button>
+            <p class="form-message" id="reviewMessage" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Жазылым және табыс үлгісі -->
+    <section class="section" id="plans">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">ӨЗІҢЕ ЫҢҒАЙЛЫСЫН ТАҢДА</p>
+          <h2>Тегін баста немесе мүмкіндіктерді кеңейт</h2>
+          <p>Қазір жазылым мен төлем қосылмаған. Төлем қабылданбайды.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="pricing-card">
+            <p class="plan-name">Тегін</p>
+            <h3>0 ₸ <span>/ әрқашан</span></h3>
+            <p>Мамандықтармен танысуды бастауға арналған.</p>
+            <ul>
+              <li>✓ Негізгі мамандық тесттері</li>
+              <li>✓ Мақалалар мен жаңалықтар</li>
+              <li>✓ Ашық сабақтар</li>
+              <li>✓ Қауымдастық пікірлері</li>
+            </ul>
+            <button class="button button-outline button-full" type="button" data-open-auth="register">
+              Тегін тіркелу
+            </button>
+          </article>
+
+          <article class="pricing-card pricing-card-featured">
+            <span class="plan-ribbon">Кеңейтілген</span>
+            <p class="plan-name">MamanBol Plus</p>
+            <h3>Бағасы анықталмаған</h3>
+            <p>Қосымша материалдар мен жеке даму жоспарына арналған.</p>
+            <ul>
+              <li>✓ Тегін жоспардағы барлық мүмкіндік</li>
+              <li>✓ Кеңейтілген тест нәтижелері</li>
+              <li>✓ Жеке оқу жоспары</li>
+              <li>✓ Арнайы сабақтар топтамасы</li>
+            </ul>
+            <button
+              class="button button-primary button-full"
+              type="button"
+              data-select-plan="plus"
+            >
+              Жазылымды таңдау
+            </button>
+          </article>
+
+          <article class="pricing-card">
+            <p class="plan-name">Серіктестік</p>
+            <h3>Ұсынысқа сай</h3>
+            <p>Білім беру ұйымдары мен серіктестерге арналған.</p>
+            <ul>
+              <li>✓ Серіктес ұсыныстарын орналастыру</li>
+              <li>✓ Оқу бағдарламасын таныстыру</li>
+              <li>✓ Жоба туралы ақпарат жариялау</li>
+              <li>✓ Жарнама орналастыру мүмкіндігі</li>
+            </ul>
+            <a class="button button-outline button-full" href="mailto:hello@mamanbol.kz">
+              Байланысу
+            </a>
+          </article>
+        </div>
+
+        <p class="section-footnote">
+          Plus жоспары мен оның құны — ұсыныс үлгісі ғана, сатылымға қолжетімді емес.
+          Нақты төлем қабылдау үшін сервер мен төлем провайдерін қосу керек.
+        </p>
+      </div>
+    </section>
+
+    <!-- Сұрақтар -->
+    <section class="section section-tinted" id="faq">
+      <div class="container faq-container">
+        <div class="section-heading">
+          <p class="eyebrow">ЖИІ ҚОЙЫЛАТЫН СҰРАҚТАР</p>
+          <h2>Сұрақтарыңа жауап</h2>
+        </div>
+
+        <p class="faq-intro">Аккаунт, тест, мамандық, төлем және қауіпсіздік туралы жауаптарды ізде.</p>
+        <div class="faq-controls">
+          <label class="visually-hidden" for="faqSearch">FAQ сұрағын іздеу</label>
+          <input id="faqSearch" type="search" placeholder="Сұрақ немесе сөз іздеу...">
+          <label class="visually-hidden" for="faqCategory">FAQ санатын таңдау</label>
+          <select id="faqCategory">
+            <option value="">Барлық санат</option>
+            <option value="account">Аккаунт</option>
+            <option value="tests">Тесттер</option>
+            <option value="career">Мамандық таңдау</option>
+            <option value="payments">Жазылым және төлем</option>
+            <option value="security">Қауіпсіздік</option>
+          </select>
+        </div>
+        <p id="faqStatus" class="faq-status" aria-live="polite"></p>
+        <div class="faq-list" id="faqList"></div>
+        <p id="faqEmpty" class="empty-state" hidden>Сұрауыңа сай жауап табылмады. Іздеу сөзін өзгертіп көр.</p>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">БІЗБЕН БАЙЛАНЫС</p>
+          <h2>Сұрағың немесе ұсынысың бар ма?</h2>
+        </div>
+        <form class="form" id="contactForm" novalidate>
+          <label for="contactName">Атың</label>
+          <input id="contactName" name="name" maxlength="80" autocomplete="name" required>
+          <label for="contactEmail">Email</label>
+          <input id="contactEmail" name="email" type="email" maxlength="254" autocomplete="email" required>
+          <label for="contactSubject">Тақырып (міндетті емес)</label>
+          <input id="contactSubject" name="subject" maxlength="120">
+          <label for="contactText">Хабарлама</label>
+          <textarea id="contactText" name="message" rows="5" maxlength="3000" required></textarea>
+          <button class="button button-primary" type="submit">Хабарлама жіберу</button>
+          <p class="form-message" id="contactMessage" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Соңғы шақыру -->
+    <section class="final-cta section">
+      <div class="container final-cta-inner">
+        <div>
+          <p class="eyebrow">БҮГІН БАСТА</p>
+          <h2>Өзіңнің болашағыңа алғашқы қадам жаса</h2>
+          <p>Қызығушылықтарыңды зерттеп, өзіңе сай бағыттарды аш.</p>
+        </div>
+        <a class="button button-light button-large" href="#tests">Тесттен өту</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Төменгі бөлім -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="logo logo-light" href="#home">
+            <span class="logo-mark" aria-hidden="true"><img src="mamanbol-icon.svg" alt=""></span>
+          <span>Maman<span class="logo-accent">Bol</span></span>
+        </a>
+        <p>Өзіңді таны. Бағытыңды тап. Болашағыңды құр.</p>
+      </div>
+
+      <div>
+        <h2>Платформа</h2>
+        <a href="tests.html">Тесттер</a>
+        <a href="careers.html">Мамандықтар</a>
+        <a href="lessons.html">Сабақтар</a>
+        <a href="articles.html">Мақалалар</a>
+      </div>
+
+      <div>
+        <h2>Қауымдастық</h2>
+        <a href="profile.html">Оқушы профилі</a>
+        <a href="#faq">Жиі қойылатын сұрақтар</a>
+        <a href="admin.html">Иесі үшін демо-панель</a>
+      </div>
+
+      <div>
+        <h2>Байланыс</h2>
+        <a href="mailto:hello@mamanbol.kz">hello@mamanbol.kz</a>
+        <a href="#legalDialog" data-open-legal="privacy">Құпиялық саясаты</a>
+        <a href="#legalDialog" data-open-legal="terms">Пайдалану шарттары</a>
+        <a href="admin.html">Демо-панель туралы</a>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© <span id="currentYear">2026</span> MamanBol. Барлық құқық қорғалған.</p>
+      <p>Оқушыларға арналған мамандық таңдау платформасы</p>
+    </div>
+  </footer>
+
+  <!-- AI көмекші -->
+  <aside class="chat-widget" aria-label="AI көмекші">
+    <button
+      class="chat-launcher"
+      id="chatLauncher"
+      type="button"
+      aria-label="AI көмекші чатын ашу"
+      aria-expanded="false"
+      aria-controls="chatPanel"
+    >
+      <span aria-hidden="true">💬</span>
+      <span>Көмекші</span>
+    </button>
+
+    <section class="chat-panel" id="chatPanel" aria-label="MamanBol көмекшісі" hidden>
+      <div class="chat-header">
+        <div>
+          <strong>MamanBol көмекшісі</strong>
+          <span>Сұрағың болса, жаза бер</span>
+        </div>
+        <button class="icon-button" id="chatClose" type="button" aria-label="Чатты жабу">
+          ×
+        </button>
+      </div>
+
+      <div class="chat-messages" id="chatMessages" aria-live="polite">
+        <div class="chat-message chat-message-bot">
+          Сәлем! Мамандық таңдау немесе оқу туралы қандай сұрағың бар?
+        </div>
+      </div>
+
+      <form class="chat-form" id="chatForm">
+        <label class="visually-hidden" for="chatInput">Хабарламаң</label>
+        <input
+          id="chatInput"
+          name="message"
+          type="text"
+          placeholder="Сұрағыңды жаз..."
+          maxlength="500"
+          autocomplete="off"
+          required
+        >
+        <button type="submit" aria-label="Хабарламаны жіберу">➤</button>
+      </form>
+      <p class="chat-disclaimer">Демо жауаптар · AI сервері қосылмаған. Жеке деректеріңді жазба.</p>
+    </section>
+  </aside>
+
+  <!-- Кіру және тіркелу терезесі -->
+  <dialog class="modal" id="authDialog" aria-labelledby="authTitle">
+    <div class="modal-inner">
+      <button class="modal-close" type="button" data-close-dialog aria-label="Терезені жабу">
+        ×
+      </button>
+      <h2 class="visually-hidden" id="authTitle">Аккаунт</h2>
+
+      <div class="auth-tabs" id="authTabs" role="tablist" aria-label="Аккаунт әрекетін таңдау">
+        <button
+          class="auth-tab is-active"
+          id="loginTab"
+          type="button"
+          role="tab"
+          aria-selected="true"
+          aria-controls="loginPanel"
+          data-auth-tab="login"
+        >
+          Кіру
+        </button>
+        <button
+          class="auth-tab"
+          id="registerTab"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="registerPanel"
+          data-auth-tab="register"
+        >
+          Тіркелу
+        </button>
+      </div>
+
+      <section class="auth-panel" id="loginPanel" role="tabpanel" aria-labelledby="loginTab">
+        <h2>Қош келдің!</h2>
+        <p>Аккаунтыңа кіріп, өз бағытыңды жалғастыр.</p>
+
+        <form id="loginForm" class="form" novalidate>
+          <label for="loginEmail">Электрондық пошта</label>
+          <input
+            id="loginEmail"
+            name="email"
+            type="email"
+            placeholder="sen@example.com"
+            autocomplete="email"
+            required
+          >
+
+          <label for="loginPassword">Құпиясөз</label>
+          <input
+            id="loginPassword"
+            name="password"
+            type="password"
+            placeholder="Құпиясөзіңді енгіз"
+            autocomplete="current-password"
+            minlength="8"
+            required
+          >
+          <button class="text-button password-toggle" type="button" data-password-toggle="loginPassword" aria-controls="loginPassword" aria-pressed="false" aria-label="Құпиясөзді көрсету">Көрсету</button>
+
+          <button class="button button-primary button-full" type="submit">Кіру</button>
+          <button class="text-button" type="button" id="forgotPassword">
+            Құпиясөзді ұмыттыңыз ба?
+          </button>
+          <button class="text-button" type="button" id="resendVerification">
+            Растау хатын қайта жіберу
+          </button>
+          <p class="form-message" id="loginMessage" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section
+        class="auth-panel"
+        id="registerPanel"
+        role="tabpanel"
+        aria-labelledby="registerTab"
+        hidden
+      >
+        <h2>Жаңа аккаунт аш</h2>
+        <p>Тіркеліп, өзіңе арналған материалдарды сақта.</p>
+
+        <form id="registerForm" class="form" novalidate>
+          <label for="registerName">Атың</label>
+          <input
+            id="registerName"
+            name="name"
+            type="text"
+            placeholder="Атыңды енгіз"
+            autocomplete="name"
+            maxlength="60"
+            required
+          >
+
+          <label for="registerEmail">Электрондық пошта</label>
+          <input
+            id="registerEmail"
+            name="email"
+            type="email"
+            placeholder="sen@example.com"
+            autocomplete="email"
+            required
+          >
+
+          <label for="registerRole">Сен кімсің?</label>
+          <select id="registerRole" name="role" required>
+            <option value="">Таңда</option>
+            <option value="student">Оқушымын</option>
+            <option value="parent">Ата-анамын</option>
+            <option value="teacher">Мұғаліммін</option>
+          </select>
+
+          <label for="registerPassword">Құпиясөз</label>
+          <input
+            id="registerPassword"
+            name="password"
+            type="password"
+            placeholder="Кемінде 12 таңба"
+            autocomplete="new-password"
+            minlength="12"
+            required
+          >
+          <button class="text-button password-toggle" type="button" data-password-toggle="registerPassword" aria-controls="registerPassword" aria-pressed="false" aria-label="Құпиясөзді көрсету">Көрсету</button>
+          <p class="password-strength" id="passwordStrength" aria-live="polite"></p>
+
+          <label for="registerPasswordConfirmation">Құпиясөзді қайтала</label>
+          <input
+            id="registerPasswordConfirmation"
+            name="passwordConfirmation"
+            type="password"
+            placeholder="Құпиясөзді қайта енгіз"
+            autocomplete="new-password"
+            minlength="12"
+            required
+          >
+          <button class="text-button password-toggle" type="button" data-password-toggle="registerPasswordConfirmation" aria-controls="registerPasswordConfirmation" aria-pressed="false" aria-label="Құпиясөзді көрсету">Көрсету</button>
+
+          <label class="checkbox-label" for="acceptTerms">
+            <input id="acceptTerms" name="acceptTerms" type="checkbox" required>
+            <span><a href="#legalDialog" data-open-legal="terms">Пайдалану шарттарымен</a> келісемін</span>
+          </label>
+
+          <button class="button button-primary button-full" type="submit">Тіркелу</button>
+          <p class="form-message" id="registerMessage" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section
+        class="auth-panel"
+        id="resetPasswordPanel"
+        aria-labelledby="resetPasswordTitle"
+        hidden
+      >
+        <h2 id="resetPasswordTitle">Құпиясөзді қалпына келтіру</h2>
+        <p>Аккаунт email-ін енгіз. Егер тіркелген болса, нұсқаулық жіберіледі.</p>
+        <form id="resetPasswordForm" class="form" novalidate>
+          <label for="resetEmail">Электрондық пошта</label>
+          <input id="resetEmail" name="email" type="email" autocomplete="email" required>
+          <button class="button button-primary button-full" type="submit">Сілтемені сұрау</button>
+          <p class="form-message" id="resetPasswordMessage" aria-live="polite"></p>
+          <button class="text-button" type="button" id="resetBackToLogin">Кіруге қайту</button>
+        </form>
+      </section>
+
+      <p class="modal-note">
+        Демо режимі: тіркелу, кіру, email растау және қалпына келтіру сервер қосылғанша іске аспайды. Құпиясөз браузер қоймасында сақталмайды.
+      </p>
+    </div>
+  </dialog>
+
+  <!-- Тест терезесі -->
+  <dialog class="modal quiz-modal" id="quizDialog" aria-labelledby="quizTitle">
+    <div class="modal-inner">
+      <button class="modal-close" type="button" data-close-dialog aria-label="Терезені жабу">
+        ×
+      </button>
+
+      <p class="eyebrow">ӨЗІҢДІ ЗЕРТТЕ</p>
+      <h2 id="quizTitle">Қай іспен айналысқан ұнайды?</h2>
+      <p id="quizProgress">1 / 10 сұрақ</p>
+
+      <form id="quizForm">
+        <fieldset class="quiz-options">
+          <legend>Бір жауапты таңда:</legend>
+
+          <label class="quiz-option">
+            <input type="radio" name="quizAnswer" value="people" required>
+            <span>Адамдарға көмектесу немесе олармен жұмыс істеу</span>
+          </label>
+
+          <label class="quiz-option">
+            <input type="radio" name="quizAnswer" value="creative">
+            <span>Жаңа идея ойлап табу және шығармашылықпен айналысу</span>
+          </label>
+
+          <label class="quiz-option">
+            <input type="radio" name="quizAnswer" value="technology">
+            <span>Техника, компьютер немесе деректермен жұмыс істеу</span>
+          </label>
+
+          <label class="quiz-option">
+            <input type="radio" name="quizAnswer" value="analysis">
+            <span>Дерек жинап, салыстырып, себебін табу</span>
+          </label>
+          <label class="quiz-option">
+            <input type="radio" name="quizAnswer" value="organize">
+            <span>Жоспар құрып, жұмысты реттеу</span>
+          </label>
+          <label class="quiz-option">
+            <input type="radio" name="quizAnswer" value="practical">
+            <span>Қолмен жасап көру, құрастыру не жөндеу</span>
+          </label>
+        </fieldset>
+
+        <div class="quiz-actions">
+          <button class="button button-outline" id="quizBack" type="button" disabled>
+            Артқа
+          </button>
+          <button class="button button-outline" id="quizLater" type="button">
+            Кейін жалғастыру
+          </button>
+          <button class="button button-primary" id="quizNext" type="submit">
+            Жалғастыру
+          </button>
+        </div>
+      </form>
+
+      <div class="quiz-result" id="quizResult" hidden aria-live="polite">
+        <span class="quiz-result-icon" aria-hidden="true">🎉</span>
+        <h3>Тестті аяқтадың!</h3>
+        <div id="quizResultText">Жауаптарыңа сай ұсыныстар осында көрсетіледі.</div>
+        <p class="quiz-result-note">Нәтиже мен ұпайлар осы браузерде сақталады; серверлік аккаунтқа жіберілмейді.</p>
+        <button class="button button-primary" type="button" data-close-dialog>
+          Жақсы
+        </button>
+        <button class="button button-outline" id="quizRetake" type="button">
+          Қайта өту
+        </button>
+        <button class="button button-outline" id="quizPlanButton" type="button">
+          Жоспарыңды қарау
+        </button>
+        <a class="button button-outline" href="profile.html">Профильден көру</a>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="modal" id="profileDialog" aria-labelledby="profileTitle">
+    <div class="modal-inner">
+      <button class="modal-close" type="button" data-close-dialog aria-label="Терезені жабу">×</button>
+      <p class="eyebrow">ЖЕКЕ БӨЛІМ</p>
+      <h2 id="profileTitle">Оқушы профилі</h2>
+      <p class="modal-note">
+        Бұл профиль осы құрылғыда ғана сақталады. Нақты аккаунт және қауіпсіз синхрондау серверді қажет етеді.
+      </p>
+      <form class="form" id="profileForm">
+        <label for="profileName">Атың (міндетті емес)</label>
+        <input id="profileName" name="name" maxlength="60" autocomplete="off">
+        <label for="profileGrade">Сыныбың (міндетті емес)</label>
+        <select id="profileGrade" name="grade">
+          <option value="">Көрсетпеу</option>
+          <option>5</option><option>6</option><option>7</option>
+          <option>8</option><option>9</option><option>10</option><option>11</option>
+        </select>
+        <label for="profileInterests">Қызығушылықтарың (міндетті емес)</label>
+        <input id="profileInterests" name="interests" maxlength="180" placeholder="Мысалы: биология, сурет">
+        <button class="button button-primary button-full" type="submit">Профильді сақтау</button>
+        <p class="form-message" id="profileMessage" aria-live="polite"></p>
+      </form>
+      <button class="text-button" type="button" id="clearProfileData">
+        Осы құрылғыдағы жеке деректерді өшіру
+      </button>
+      <section class="profile-data">
+        <h3>Соңғы нәтижелер</h3>
+        <div id="profileResults"><p>Тест нәтижелері әзірге жоқ.</p></div>
+        <h3>Сақталған мамандықтар</h3>
+        <div id="profileCareers"><p>Сақталған мамандықтар әзірге жоқ.</p></div>
+        <h3>Сақталған салыстыру</h3>
+        <div id="profileComparison"><p>Салыстыру әзірге сақталмаған.</p></div>
+        <h3>Сабақ прогресі</h3>
+        <div id="profileLessons"><p>Аяқталған сабақтар әзірге жоқ.</p></div>
+        <h3>Даму жоспары</h3>
+        <div id="profilePlan"><p>Даму жоспары әзірге жоқ.</p></div>
+      </section>
+    </div>
+  </dialog>
+
+  <dialog class="modal" id="careerDialog" aria-labelledby="careerDialogTitle">
+    <div class="modal-inner">
+      <button class="modal-close" type="button" data-close-dialog aria-label="Терезені жабу">×</button>
+      <p class="eyebrow">МАМАНДЫҚТЫ ЗЕРТТЕ</p>
+      <h2 id="careerDialogTitle">Мамандық бағыты</h2>
+      <div id="careerDialogContent"></div>
+      <p class="modal-note">
+        Бұл жалпы таныстыру материалы. Оқу орны, қабылдау талаптары және еңбек нарығы туралы мәліметті ресми дереккөздерден тексер.
+        Бұл каталогқа сыртқы дереккөз бен тексерілген күні қосылмаған; оқу орындары мен бағдарламалар туралы нақты ақпаратты ресми сайттан тексер.
+      </p>
+      <button class="button button-primary" type="button" id="saveCareerButton">☆ Сақтау</button>
+    </div>
+  </dialog>
+
+  <dialog class="modal" id="legalDialog" aria-labelledby="legalTitle">
+    <div class="modal-inner">
+      <button class="modal-close" type="button" data-close-dialog aria-label="Терезені жабу">×</button>
+      <p class="eyebrow">MAMANBOL</p>
+      <h2 id="legalTitle">Ақпарат</h2>
+      <div id="legalContent" class="legal-content"></div>
+    </div>
+  </dialog>
+
+  <noscript>
+    <div class="noscript-message">
+      Сайттың интерактивті мүмкіндіктерін пайдалану үшін браузерде JavaScript-ті қос.
+    </div>
+  </noscript>
+</body>
+</html>

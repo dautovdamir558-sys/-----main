@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fc">
+  <meta name="description" content="MamanBol мамандық зерттеуге арналған шағын сабақтар.">
+  <title>Сабақтар — MamanBol</title>
+  <link rel="icon" type="image/svg+xml" href="mamanbol-icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Негізгі бөлімге өту</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html" aria-label="MamanBol басты беті"><span class="logo-mark" aria-hidden="true"><img src="mamanbol-icon.svg" alt=""></span><span>Maman<span class="logo-accent">Bol</span></span></a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Мәзірді ашу" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button>
+      <nav class="main-nav" id="mainNav" aria-label="Негізгі мәзір">
+        <a href="tests.html">Тесттер</a><a href="careers.html">Мамандықтар</a><a href="lessons.html" aria-current="page">Сабақтар</a><a href="articles.html">Мақалалар</a><a href="profile.html">Профиль</a>
+      </nav>
+      <div class="header-actions"><a class="button button-ghost" href="profile.html">Профиль</a><a class="button button-primary" href="tests.html">Тесттер</a></div>
+    </div>
+  </header>
+  <nav class="breadcrumbs container" aria-label="Нан үгіндісі">
+    <ol>
+      <li><a href="index.html">Басты бет</a></li>
+      <li aria-current="page">Сабақтар</li>
+    </ol>
+  </nav>
+  <main id="main">
+    <section class="section section-tinted">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">ЗЕРТТЕ · БАЙҚА · ҚОРЫТЫНДЫЛА</p>
+          <h1 class="page-title">Қысқа сабақтар</h1>
+          <p>Өзің туралы ойлануға және мамандықтарды зерттеуге көмектесетін материалдар. Сабақтар осы прототипке енгізілген, сыртқы курс емес.</p>
+        </div>
+        <div class="lesson-grid" id="all-lessons">
+          <article class="lesson-card" id="lesson-1">
+            <a class="lesson-image lesson-image-career" href="#lesson-1" aria-label="Мамандықты зерттеу сабағын ашу"><span aria-hidden="true">01</span><span class="lesson-duration">6 минут</span></a>
+            <div class="lesson-content"><p class="lesson-category">Мамандық таңдау</p><h2><a href="#lesson-1">Мамандықты қалай зерттеуге болады?</a></h2><p>Міндеттер мен күнделікті жұмыс туралы сұрақтар дайында.</p><a class="text-link" href="#lesson-1">Сабақты оқу →</a></div>
+          </article>
+          <article class="lesson-card" id="lesson-2">
+            <a class="lesson-image lesson-image-skills" href="#lesson-2" aria-label="Қабілеттерді байқау сабағын ашу"><span aria-hidden="true">02</span><span class="lesson-duration">8 минут</span></a>
+            <div class="lesson-content"><p class="lesson-category">Өзін-өзі дамыту</p><h2><a href="#lesson-2">Қабілеттеріңді қалай байқауға болады?</a></h2><p>Күнделікті істеріңнен саған қызық болатындарын байқа.</p><a class="text-link" href="#lesson-2">Сабақты оқу →</a></div>
+          </article>
+          <article class="lesson-card" id="lesson-3">
+            <a class="lesson-image lesson-image-plan" href="#lesson-3" aria-label="Мақсатқа жоспар құру сабағын ашу"><span aria-hidden="true">03</span><span class="lesson-duration">5 минут</span></a>
+            <div class="lesson-content"><p class="lesson-category">Жоспарлау</p><h2><a href="#lesson-3">Мақсатыңа арналған жоспар құр</a></h2><p>Үлкен ойды шағын, орындауға болатын қадамдарға бөл.</p><a class="text-link" href="#lesson-3">Сабақты оқу →</a></div>
+          </article>
+        </div>
+        <div class="lesson-progress-summary" aria-live="polite">
+          <strong>Жеке прогресс</strong>
+          <p>Сабақтарды «Өттім» деп белгілегенде профильдегі жеке прогресс жаңарады.</p>
+          <a class="text-link" href="profile.html">Профильді ашу →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container footer-bottom"><a href="index.html">MamanBol</a><a href="profile.html">Профильдегі прогресс</a></div></footer>
+</body>
+</html>
