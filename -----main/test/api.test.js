@@ -69,6 +69,101 @@ test("local API supports registration, sessions, and protected admin content", a
 
     const me = await request("/api/auth/me", { headers: { Cookie: studentCookie } });
     assert.equal(me.payload.user.email, "student-smoke@example.com");
+    const profileUpdate = await request("/api/profile", {
+      method: "PUT",
+      headers: { Cookie: studentCookie },
+      body: JSON.stringify({ name: "Smoke Student", phone: "+7 700 000 00 00", avatarUrl: "https://example.com/avatar.png", grade: "11", interests: "IT" })
+    });
+    assert.equal(profileUpdate.response.status, 200);
+    assert.equal(profileUpdate.payload.user.phone, "+7 700 000 00 00");
+    const passwordChange = await request("/api/auth/password", {
+      method: "POST",
+      headers: { Cookie: studentCookie },
+      body: JSON.stringify({ currentPassword: "Student-smoke-password-2026", newPassword: "Updated-smoke-password-2026" })
+    });
+    assert.equal(passwordChange.response.status, 200);
+    const resetRequest = await request("/api/auth/password-reset", {
+      method: "POST",
+      body: JSON.stringify({ email: "student-smoke@example.com" })
+    });
+    assert.equal(resetRequest.response.status, 200);
+    assert.ok(resetRequest.payload.testResetToken);
+    const resetConfirm = await request("/api/auth/password-reset/confirm", {
+      method: "POST",
+      body: JSON.stringify({
+        token: resetRequest.payload.testResetToken,
+        newPassword: "Reset-smoke-password-2026"
+      })
+    });
+    assert.equal(resetConfirm.response.status, 200);
+    const books = await request("/api/books");
+    assert.equal(books.response.status, 200);
+    assert.ok(Array.isArray(books.payload.books));
+    if (books.payload.books.length) {
+      const firstBook = books.payload.books[0];
+      const cart = await request("/api/cart", {
+        method: "PUT",
+        headers: { Cookie: studentCookie },
+        body: JSON.stringify({ items: [{ bookId: firstBook.id, quantity: 1 }] })
+      });
+      assert.equal(cart.response.status, 200);
+      const order = await request("/api/orders", {
+        method: "POST",
+        headers: { Cookie: studentCookie },
+        body: JSON.stringify({
+          customerName: "Smoke Student",
+          phone: "+7 700 000 00 00",
+          email: "student-smoke@example.com",
+          address: "Алматы қ., Тест мекенжайы",
+          items: [{ bookId: firstBook.id, quantity: 1 }],
+          idempotencyKey: "shop-smoke-order-123456"
+        })
+      });
+      assert.equal(order.response.status, 201);
+      assert.equal(order.payload.order.status, "pending");
+    }
+    const plans = await request("/api/plans");
+    assert.equal(plans.response.status, 200);
+    assert.ok(plans.payload.plans.some((plan) => plan.key === "monthly"));
+    const checkout = await request("/api/subscriptions/checkout", {
+      method: "POST",
+      headers: { Cookie: studentCookie },
+      body: JSON.stringify({ plan: "monthly", idempotencyKey: "checkout-smoke-123456" })
+    });
+    assert.equal(checkout.response.status, 201);
+    assert.equal(checkout.payload.testMode, true);
+    assert.equal(checkout.payload.checkoutUrl, null);
+    const duplicateCheckout = await request("/api/subscriptions/checkout", {
+      method: "POST",
+      headers: { Cookie: studentCookie },
+      body: JSON.stringify({ plan: "monthly", idempotencyKey: "checkout-smoke-123456" })
+    });
+    assert.equal(duplicateCheckout.payload.testMode, true);
+    const noPremium = await request("/api/subscriptions", { headers: { Cookie: studentCookie } });
+    assert.equal(noPremium.payload.premium, false);
+    const paymentHistory = await request("/api/payments", { headers: { Cookie: studentCookie } });
+    assert.equal(paymentHistory.response.status, 200);
+    assert.equal(paymentHistory.payload.payments[0].status, "pending");
+    const testResult = await request("/api/tests", {
+      method: "POST",
+      headers: { Cookie: studentCookie },
+      body: JSON.stringify({
+        result: {
+          type: "it",
+          label: "IT бейімділік тесті",
+          answers: ["technology", "analysis"],
+          recommendations: [{ key: "technology", title: "Технология", score: 8 }]
+        }
+      })
+    });
+    assert.equal(testResult.response.status, 201);
+    const resultChat = await request("/api/chat", {
+      method: "POST",
+      headers: { Cookie: studentCookie },
+      body: JSON.stringify({ message: "Менің тест нәтижесі және мамандық ұсыныстары қандай?" })
+    });
+    assert.equal(resultChat.response.status, 200);
+    assert.match(resultChat.payload.reply, /Технология/u);
     const forbidden = await request("/api/admin/stats", { headers: { Cookie: studentCookie } });
     assert.equal(forbidden.response.status, 403);
 
@@ -81,6 +176,15 @@ test("local API supports registration, sessions, and protected admin content", a
     const stats = await request("/api/admin/stats", { headers: { Cookie: adminCookie } });
     assert.equal(stats.response.status, 200);
     assert.equal(stats.payload.stats.users, 2);
+    const usersAdmin = await request("/api/admin/users", { headers: { Cookie: adminCookie } });
+    assert.equal(usersAdmin.response.status, 200);
+    assert.equal(usersAdmin.payload.users.length, 2);
+    const updatedPlan = await request("/api/admin/plans/monthly", {
+      method: "PUT",
+      headers: { Cookie: adminCookie },
+      body: JSON.stringify({ name: "Premium Monthly", price: 4490, periodDays: 30, active: true })
+    });
+    assert.equal(updatedPlan.response.status, 200);
 
     const created = await request("/api/admin/content/lesson", {
       method: "POST",
@@ -90,6 +194,9 @@ test("local API supports registration, sessions, and protected admin content", a
     assert.equal(created.response.status, 201);
     const items = await request("/api/admin/content/lesson", { headers: { Cookie: adminCookie } });
     assert.equal(items.payload.items[0].title, "Smoke lesson");
+    const adminBooks = await request("/api/admin/books", { headers: { Cookie: adminCookie } });
+    assert.equal(adminBooks.response.status, 200);
+    assert.ok(Array.isArray(adminBooks.payload.books));
   } finally {
     await new Promise((resolve, reject) => server.close((error) => error ? reject(error) : resolve()));
     app.locals.close();

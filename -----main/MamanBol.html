@@ -44,6 +44,8 @@
         <a href="tests.html">Тесттер</a>
         <a href="careers.html">Мамандықтар</a>
         <a href="lessons.html">Сабақтар</a>
+        <a href="institutions.html">Оқу орындары</a>
+        <a href="shop.html">Кітаптар</a>
         <a href="articles.html">Мақалалар</a>
         <a href="profile.html">Профиль</a>
       </nav>
@@ -67,11 +69,11 @@
     <section class="hero section" id="home">
       <div class="container hero-grid">
         <div class="hero-content">
-          <p class="eyebrow">ӨЗ ЖОЛЫҢДЫ ТАП</p>
-          <h1>Болашағыңды таңдауға <span>бірге көмектесеміз</span></h1>
+          <p class="eyebrow hero-eyebrow"><span>AI-платформа</span><span>Оқушыларға арналған</span></p>
+          <h1>Өз болашағыңды <span>дұрыс таңда!</span></h1>
           <p class="hero-description">
-            Қызығушылығың мен қабілетіңді анықта. Саған сай мамандықтарды
-            зерттеп, болашаққа сенімді қадам жаса.
+            Қызығушылығың мен қабілетіңді анықта. Өзіңе сәйкес мамандықты тап.
+            Болашағыңа бүгіннен қадам жаса.
           </p>
 
           <div class="hero-actions">
@@ -90,6 +92,11 @@
               <span>👩🏾‍🎓</span>
             </span>
             <span>Мамандық таңдап жүрген оқушыларға арналған</span>
+          </div>
+          <div class="hero-proof" aria-label="MamanBol мүмкіндіктері">
+            <span>✓ 12 тест</span>
+            <span>✓ Жеке жоспар</span>
+            <span>✓ 5 мамандыққа ұсыну</span>
           </div>
         </div>
 
@@ -124,8 +131,8 @@
           <span>кезең-кезеңімен өтетін тест</span>
         </div>
         <div class="stat-item">
-          <strong>0 ₸</strong>
-          <span>төлем қосылмаған — бұл демо</span>
+          <strong>Тест режимі</strong>
+          <span>нақты провайдер қосылмағанша төлем алынбайды</span>
         </div>
       </div>
     </section>
@@ -618,13 +625,24 @@
         <div class="section-heading">
           <p class="eyebrow">ӨЗІҢЕ ЫҢҒАЙЛЫСЫН ТАҢДА</p>
           <h2>Тегін баста немесе мүмкіндіктерді кеңейт</h2>
-          <p>Қазір жазылым мен төлем қосылмаған. Төлем қабылданбайды.</p>
+          <p>Тарифтер серверден жүктеледі. Нақты провайдер қосылғанша төлем қабылданбайды.</p>
+        </div>
+
+        <div class="plan-comparison" role="table" aria-label="Жазылым тарифтерін салыстыру">
+          <div class="plan-comparison-row plan-comparison-head" role="row">
+            <strong role="columnheader">Мүмкіндік</strong><span role="columnheader">Free</span><span role="columnheader">Monthly</span><span role="columnheader">Yearly</span>
+          </div>
+          <div class="plan-comparison-row" role="row"><span role="rowheader">Негізгі тесттер</span><b>✓</b><b>✓</b><b>✓</b></div>
+          <div class="plan-comparison-row" role="row"><span role="rowheader">Барлық Premium тесттер</span><b>—</b><b>✓</b><b>✓</b></div>
+          <div class="plan-comparison-row" role="row"><span role="rowheader">Толық нәтиже және даму жоспары</span><b>Шектеулі</b><b>✓</b><b>✓</b></div>
+          <div class="plan-comparison-row" role="row"><span role="rowheader">Кеңейтілген мамандық салыстыру</span><b>—</b><b>✓</b><b>✓</b></div>
+          <div class="plan-comparison-row" role="row"><span role="rowheader">Жылдық артықшылық</span><b>—</b><b>—</b><b>✓</b></div>
         </div>
 
         <div class="pricing-grid">
-          <article class="pricing-card">
+          <article class="pricing-card" data-plan-card="free">
             <p class="plan-name">Тегін</p>
-            <h3>0 ₸ <span>/ әрқашан</span></h3>
+            <h3><span data-plan-price>0 ₸</span> <span>/ әрқашан</span></h3>
             <p>Мамандықтармен танысуды бастауға арналған.</p>
             <ul>
               <li>✓ Негізгі мамандық тесттері</li>
@@ -637,10 +655,10 @@
             </button>
           </article>
 
-          <article class="pricing-card pricing-card-featured">
+          <article class="pricing-card pricing-card-featured" data-plan-card="monthly">
             <span class="plan-ribbon">Кеңейтілген</span>
             <p class="plan-name">MamanBol Plus</p>
-            <h3>Бағасы анықталмаған</h3>
+            <h3><span data-plan-price>Бағасы жүктелуде</span> <span>/ ай</span></h3>
             <p>Қосымша материалдар мен жеке даму жоспарына арналған.</p>
             <ul>
               <li>✓ Тегін жоспардағы барлық мүмкіндік</li>
@@ -657,19 +675,17 @@
             </button>
           </article>
 
-          <article class="pricing-card">
-            <p class="plan-name">Серіктестік</p>
-            <h3>Ұсынысқа сай</h3>
-            <p>Білім беру ұйымдары мен серіктестерге арналған.</p>
+          <article class="pricing-card" data-plan-card="yearly">
+            <p class="plan-name">Premium Yearly</p>
+            <h3><span data-plan-price>Бағасы жүктелуде</span> <span>/ жыл</span></h3>
+            <p>Айлық Premium мүмкіндіктері бір жылға.</p>
             <ul>
-              <li>✓ Серіктес ұсыныстарын орналастыру</li>
-              <li>✓ Оқу бағдарламасын таныстыру</li>
-              <li>✓ Жоба туралы ақпарат жариялау</li>
-              <li>✓ Жарнама орналастыру мүмкіндігі</li>
+              <li>✓ Барлық тесттер</li>
+              <li>✓ Жеке даму жоспары</li>
+              <li>✓ Толық мамандық салыстыру</li>
+              <li>✓ Жылдық тиімді баға</li>
             </ul>
-            <a class="button button-outline button-full" href="mailto:hello@mamanbol.kz">
-              Байланысу
-            </a>
+            <button class="button button-outline button-full" type="button" data-select-plan="yearly">Жылдық сатып алу</button>
           </article>
         </div>
 
@@ -770,6 +786,8 @@
 
       <div>
         <h2>Байланыс</h2>
+        <a href="tel:+77026497506">+7 702 649 75 06</a>
+        <a href="https://wa.me/77026497506" target="_blank" rel="noopener noreferrer">WhatsApp</a>
         <a href="mailto:hello@mamanbol.kz">hello@mamanbol.kz</a>
         <a href="#legalDialog" data-open-legal="privacy">Құпиялық саясаты</a>
         <a href="#legalDialog" data-open-legal="terms">Пайдалану шарттары</a>
@@ -989,13 +1007,18 @@
           <label for="resetEmail">Электрондық пошта</label>
           <input id="resetEmail" name="email" type="email" autocomplete="email" required>
           <button class="button button-primary button-full" type="submit">Сілтемені сұрау</button>
+          <label for="resetToken">Тест режиміндегі қалпына келтіру токені</label>
+          <input id="resetToken" name="resetToken" type="text" maxlength="128" autocomplete="off">
+          <label for="resetNewPassword">Жаңа құпиясөз</label>
+          <input id="resetNewPassword" name="resetNewPassword" type="password" minlength="12" autocomplete="new-password">
+          <button class="button button-outline button-full" id="resetConfirmButton" type="button">Құпиясөзді осы токенмен өзгерту</button>
           <p class="form-message" id="resetPasswordMessage" aria-live="polite"></p>
           <button class="text-button" type="button" id="resetBackToLogin">Кіруге қайту</button>
         </form>
       </section>
 
       <p class="modal-note">
-        Демо режимі: тіркелу, кіру, email растау және қалпына келтіру сервер қосылғанша іске аспайды. Құпиясөз браузер қоймасында сақталмайды.
+        Серверлік аккаунттар және bcrypt құпиясөздері SQLite дерекқорында сақталады. Элементті email қызметі қосылмағанша, production қалпына келтіру хаты жіберілмейді.
       </p>
     </div>
   </dialog>
@@ -1061,7 +1084,7 @@
         <span class="quiz-result-icon" aria-hidden="true">🎉</span>
         <h3>Тестті аяқтадың!</h3>
         <div id="quizResultText">Жауаптарыңа сай ұсыныстар осында көрсетіледі.</div>
-        <p class="quiz-result-note">Нәтиже мен ұпайлар осы браузерде сақталады; серверлік аккаунтқа жіберілмейді.</p>
+        <p class="quiz-result-note">Аккаунтқа кірсең нәтиже серверде де сақталады; тіркелмеген болса тек құрылғыда сақталады.</p>
         <button class="button button-primary" type="button" data-close-dialog>
           Жақсы
         </button>

@@ -14,6 +14,21 @@ document.addEventListener("DOMContentLoaded", initMamanBol);
 
 function initMamanBol() {
   setCurrentYear();
+  setupServerTestHistory();
+  setupShopAndInstitutions();
+  setupMonetization();
+  setupProfileBilling();
+  setupServerAdminPanel();
+  setupPlanAdmin();
+  setupTheme();
+  setupRevealAnimations();
+  setupHeaderScroll();
+  setupButtonEffects();
+  setupPageEnter();
+  setupShopCartPage();
+  setupCheckoutPage();
+  setupProfileOrders();
+  setupSkeletonLoading();
   setupServiceWorker();
   setupMobileMenu();
   setupAuthDialog();
@@ -48,6 +63,374 @@ function hasLocalProfile() {
   } catch {
     return false;
   }
+}
+
+async function setupShopAndInstitutions() {
+  const shopGrid = document.getElementById("shopGrid");
+  if (shopGrid) {
+    shopGrid.classList.add("is-loading");
+    let allBooks = [];
+    const render = () => {
+      const search = document.getElementById("shopSearch")?.value.trim().toLocaleLowerCase("kk-KZ") || "";
+      const category = document.getElementById("shopCategory")?.value || "";
+      const visible = allBooks.filter((book) =>
+        (!category || book.category === category) &&
+        (!search || `${book.title} ${book.author} ${book.description}`.toLocaleLowerCase("kk-KZ").includes(search))
+      );
+      shopGrid.classList.remove("is-loading");
+      shopGrid.replaceChildren();
+      if (!visible.length) {
+        shopGrid.append(createTextElement("p", "Сұрауға сай кітап табылмады."));
+        return;
+      }
+      visible.forEach((book) => {
+        const card = document.createElement("article");
+        card.className = "shop-card";
+        card.innerHTML = `<div class="book-cover"><span>${escapeHtml(book.coverText || book.title.slice(0, 28))}</span></div><p class="eyebrow">${escapeHtml(book.category)}</p><h2>${escapeHtml(book.title)}</h2><p>${escapeHtml(book.author)}</p><p>${escapeHtml(book.description)}</p><strong>${Number(book.price).toLocaleString("kk-KZ")} ₸</strong><p>${book.format === "ebook" ? "Электронды формат" : `Қоймада: ${book.stock}`}</p>`;
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "button button-primary";
+        button.disabled = book.format === "paper" && book.stock < 1;
+        button.textContent = button.disabled ? "Қоймада жоқ" : "Себетке қосу";
+        button.addEventListener("click", () => addToLocalCart(book));
+        card.append(button);
+        shopGrid.append(card);
+      });
+    };
+    try {
+      const response = await fetch("/api/books", { credentials: "same-origin" });
+      const data = await response.json();
+      allBooks = data.books || [];
+      render();
+      document.getElementById("shopSearch")?.addEventListener("input", render);
+      document.getElementById("shopCategory")?.addEventListener("change", render);
+      updateShopCartCount();
+    } catch {
+      shopGrid.classList.remove("is-loading");
+      shopGrid.textContent = "Кітаптар жүктелмеді.";
+    }
+  }
+
+  const institutionGrid = document.getElementById("institutionGrid");
+  if (institutionGrid) {
+    institutionGrid.classList.add("is-loading");
+    try {
+      const response = await fetch("/api/institutions", { credentials: "same-origin" });
+      const { institutions, programs } = await response.json();
+      institutionGrid.replaceChildren();
+      institutions.forEach((institution) => {
+        const card = document.createElement("article");
+        card.className = "institution-card";
+        card.innerHTML = `<p class="eyebrow">${institution.city}</p><h2>${escapeHtml(institution.name)}</h2><p>${escapeHtml(institution.description)}</p>`;
+        const related = programs.filter((program) => program.institutionId === institution.id);
+        if (related.length) {
+          const list = document.createElement("ul");
+          related.forEach((program) => list.insertAdjacentHTML("beforeend", `<li>${escapeHtml(program.title)} — ${escapeHtml(program.untSubjects)}</li>`));
+          card.append(list);
+        }
+        const link = document.createElement("a");
+        link.className = "text-link";
+        link.href = institution.website;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent = "Ресми сайт →";
+        card.append(link);
+        institutionGrid.append(card);
+      });
+      institutionGrid.classList.remove("is-loading");
+    } catch {
+      institutionGrid.classList.remove("is-loading");
+      institutionGrid.textContent = "Оқу орындары жүктелмеді.";
+    }
+  }
+}
+
+function escapeHtml(value) {
+  const node = document.createElement("span");
+  node.textContent = String(value || "");
+  return node.innerHTML;
+}
+
+function addToLocalCart(book) {
+  const bookId = typeof book === "number" ? book : book.id;
+  const cart = JSON.parse(localStorage.getItem("mamanbol_cart_v1") || "[]");
+  const item = cart.find((entry) => entry.bookId === bookId);
+  if (item) item.quantity = Math.min(20, item.quantity + 1);
+  else cart.push({ bookId, quantity: 1 });
+  localStorage.setItem("mamanbol_cart_v1", JSON.stringify(cart));
+  syncShopCartToServer(cart);
+  showToast("Кітап себетке қосылды.");
+  updateShopCartCount();
+}
+
+function updateShopCartCount() {
+  const count = document.getElementById("shopCartCount");
+  if (!count) return;
+  const cart = JSON.parse(localStorage.getItem("mamanbol_cart_v1") || "[]");
+  count.textContent = String(cart.reduce((sum, item) => sum + item.quantity, 0));
+}
+
+async function syncShopCartToServer(cart) {
+  await syncApi("PUT", "/api/cart", { items: cart });
+}
+
+function setupTheme() {
+  let savedTheme = null;
+  try {
+    savedTheme = localStorage.getItem("mamanbol_theme");
+  } catch {
+    savedTheme = null;
+  }
+  if (savedTheme === "dark") {
+    document.documentElement.dataset.theme = "dark";
+  }
+  if (!savedTheme && window.matchMedia?.("(prefers-color-scheme: dark)").matches) {
+    document.documentElement.dataset.theme = "dark";
+  }
+
+  let toggle = document.querySelector("[data-theme-toggle]");
+  if (!toggle) {
+    const actions = document.querySelector(".header-actions");
+    if (actions) {
+      toggle = document.createElement("button");
+      toggle.type = "button";
+      toggle.className = "button button-ghost theme-toggle";
+      toggle.dataset.themeToggle = "";
+      actions.prepend(toggle);
+    }
+  }
+
+  if (!toggle) return;
+
+  const updateLabel = () => {
+    const isDark = document.documentElement.dataset.theme === "dark";
+    toggle.setAttribute("aria-label", isDark ? "Жарық режимін қосу" : "Қараңғы режимін қосу");
+    toggle.setAttribute("aria-pressed", String(isDark));
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta) themeMeta.setAttribute("content", isDark ? "#171727" : "#f7f8fc");
+  };
+
+  updateLabel();
+  toggle.addEventListener("click", () => {
+    const isDark = document.documentElement.dataset.theme !== "dark";
+    if (isDark) document.documentElement.dataset.theme = "dark";
+    else delete document.documentElement.dataset.theme;
+    try {
+      localStorage.setItem("mamanbol_theme", isDark ? "dark" : "light");
+    } catch {
+      // Тақырып түсі ағымдағы бетте ғана сақталады.
+    }
+    updateLabel();
+  });
+}
+
+function setupRevealAnimations() {
+  const targets = document.querySelectorAll(
+    ".section-heading, .step-card, .test-card, .career-card, .lesson-card, .news-card, " +
+    ".pricing-card, .trial-card, .profile-panel, .institution-card, .shop-card, .faq-container"
+  );
+
+  targets.forEach((element, index) => {
+    element.classList.add("reveal");
+    if (index % 3 === 1) element.dataset.delay = "1";
+    if (index % 3 === 2) element.dataset.delay = "2";
+  });
+
+  if (!("IntersectionObserver" in window)) {
+    targets.forEach((element) => element.classList.add("is-visible"));
+    return;
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-visible");
+      observer.unobserve(entry.target);
+    });
+  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+
+  targets.forEach((element) => observer.observe(element));
+}
+
+function setupHeaderScroll() {
+  const header = document.querySelector(".site-header");
+  if (!header) return;
+  const update = () => header.classList.toggle("is-scrolled", window.scrollY > 12);
+  update();
+  window.addEventListener("scroll", update, { passive: true });
+}
+
+function setupButtonEffects() {
+  document.querySelectorAll(".button").forEach((button) => {
+    button.addEventListener("pointerdown", (event) => {
+      const rect = button.getBoundingClientRect();
+      const x = event.clientX ? event.clientX - rect.left : rect.width / 2;
+      const y = event.clientY ? event.clientY - rect.top : rect.height / 2;
+      button.style.setProperty("--ripple-x", `${x}px`);
+      button.style.setProperty("--ripple-y", `${y}px`);
+      button.classList.add("is-pressed");
+      window.setTimeout(() => button.classList.remove("is-pressed"), 220);
+    });
+  });
+}
+
+function setupPageEnter() {
+  document.body.classList.add("page-enter");
+}
+
+async function setupProfileOrders() {
+  const container = document.getElementById("profileOrders");
+  if (!container) return;
+  try {
+    const response = await fetch("/api/orders", { credentials: "same-origin" });
+    if (!response.ok) {
+      container.textContent = "Тапсырыс тарихын көру үшін аккаунтқа кіріңіз.";
+      return;
+    }
+    const data = await response.json();
+    container.replaceChildren();
+    if (!data.orders.length) {
+      container.append(createTextElement("p", "Тапсырыс тарихы бос."));
+      return;
+    }
+    data.orders.forEach((order) => {
+      const row = document.createElement("article");
+      row.className = "profile-result-card";
+      row.innerHTML = `<strong>Тапсырыс №${order.id}</strong><span>${escapeHtml(order.status)} · ${Number(order.total).toLocaleString("kk-KZ")} ₸</span>`;
+      container.append(row);
+    });
+  } catch {
+    container.textContent = "Тапсырыс тарихын жүктеу мүмкін болмады.";
+  }
+}
+
+async function setupShopCartPage() {
+  const cartContainer = document.getElementById("cartItems");
+  if (!cartContainer) return;
+  const cart = JSON.parse(localStorage.getItem("mamanbol_cart_v1") || "[]");
+  if (!cart.length) {
+    cartContainer.replaceChildren(createTextElement("p", "Себет бос."));
+    document.getElementById("cartTotal").textContent = "0 ₸";
+    return;
+  }
+  try {
+    const response = await fetch("/api/books", { credentials: "same-origin" });
+    const data = await response.json();
+    const books = data.books || [];
+    let total = 0;
+    cartContainer.replaceChildren();
+    cart.forEach((entry) => {
+      const book = books.find((item) => item.id === entry.bookId);
+      if (!book) return;
+      total += book.price * entry.quantity;
+      const row = document.createElement("article");
+      row.className = "cart-item";
+      row.innerHTML = `<div><strong>${escapeHtml(book.title)}</strong><p>${escapeHtml(book.author)} · ${escapeHtml(book.format === "ebook" ? "Электронды" : "Қағаз")}</p></div><label>Саны <input class="cart-quantity" type="number" min="1" max="${book.format === "ebook" ? 20 : book.stock}" value="${entry.quantity}"></label><strong>${(book.price * entry.quantity).toLocaleString("kk-KZ")} ₸</strong>`;
+      const quantity = row.querySelector("input");
+      quantity.addEventListener("change", () => {
+        entry.quantity = Math.max(1, Math.min(Number(quantity.value) || 1, 20));
+        localStorage.setItem("mamanbol_cart_v1", JSON.stringify(cart));
+        syncShopCartToServer(cart);
+        window.location.reload();
+      });
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "text-button";
+      remove.textContent = "Өшіру";
+      remove.addEventListener("click", () => {
+        const updated = cart.filter((item) => item.bookId !== book.id);
+        localStorage.setItem("mamanbol_cart_v1", JSON.stringify(updated));
+        syncShopCartToServer(updated).finally(() => window.location.reload());
+      });
+      row.append(remove);
+      cartContainer.append(row);
+    });
+    document.getElementById("cartTotal").textContent = `${total.toLocaleString("kk-KZ")} ₸`;
+  } catch {
+    cartContainer.textContent = "Себетті жүктеу мүмкін болмады.";
+  }
+}
+
+async function setupCheckoutPage() {
+  const form = document.getElementById("checkoutForm");
+  if (!form) return;
+  const cart = JSON.parse(localStorage.getItem("mamanbol_cart_v1") || "[]");
+  const container = document.getElementById("checkoutItems");
+  let total = 0;
+  try {
+    const response = await fetch("/api/books", { credentials: "same-origin" });
+    const data = await response.json();
+    container.replaceChildren();
+    cart.forEach((entry) => {
+      const book = (data.books || []).find((item) => item.id === entry.bookId);
+      if (!book) return;
+      const line = book.price * entry.quantity;
+      total += line;
+      container.append(createTextElement("p", `${book.title} × ${entry.quantity} — ${line.toLocaleString("kk-KZ")} ₸`));
+    });
+  } catch {}
+  document.getElementById("checkoutTotal").textContent = `${total.toLocaleString("kk-KZ")} ₸`;
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!cart.length) {
+      setFormMessage(document.getElementById("checkoutMessage"), "Себет бос.", true);
+      return;
+    }
+    const data = new FormData(form);
+    const items = cart.map((item) => ({ bookId: item.bookId, quantity: item.quantity }));
+    try {
+      const result = await postJson("/api/orders", {
+        customerName: data.get("customerName"),
+        phone: data.get("phone"),
+        email: data.get("email"),
+        address: data.get("address"),
+        items,
+        idempotencyKey: `checkout-order-${createId()}`
+      });
+      localStorage.removeItem("mamanbol_cart_v1");
+      setFormMessage(document.getElementById("checkoutMessage"), `${result.message} Тапсырыс №${result.order.id}`);
+      form.reset();
+    } catch (error) {
+      setFormMessage(document.getElementById("checkoutMessage"), error.message, true);
+    }
+  });
+}
+
+async function setupServerTestHistory() {
+  try {
+    const response = await fetch("/api/tests", { credentials: "same-origin" });
+    if (!response.ok) return;
+    const data = await response.json();
+    if (!Array.isArray(data.results)) return;
+
+    const localResults = readLocalArray("mamanbol_results_v1");
+    const serverResults = data.results.map((item) => ({
+      ...item.result,
+      id: `server-${item.id}`,
+      createdAt: item.createdAt
+    }));
+
+    const merged = [...serverResults, ...localResults].filter((result, index, all) =>
+      all.findIndex((candidate) => candidate.id === result.id) === index
+    ).slice(0, 20);
+    writeLocalArray("mamanbol_results_v1", merged);
+    if (typeof renderProfileData === "function") renderProfileData();
+  } catch {
+    // Қосылмаған аккаунтта жергілікті тест тарихы сақталуы жалғасады.
+  }
+}
+
+function setupSkeletonLoading() {
+  document.querySelectorAll('[aria-busy="true"], [data-loading]').forEach((element) => {
+    element.classList.add("is-loading");
+  });
+
+  document.querySelectorAll('[aria-live="polite"]').forEach((element) => {
+    if (!/жүктелуде|жүктеліп/i.test(element.textContent || "")) return;
+    element.classList.add("is-loading");
+    window.setTimeout(() => element.classList.remove("is-loading"), 700);
+  });
 }
 
 /* -------------------------
@@ -305,6 +688,21 @@ function setupAuthDialog() {
     setAuthTab("login");
   });
 
+  document.getElementById("resetConfirmButton")?.addEventListener("click", async () => {
+    const token = String(document.getElementById("resetToken")?.value || "").trim();
+    const newPassword = String(document.getElementById("resetNewPassword")?.value || "");
+    if (token.length < 32 || newPassword.length < 12) {
+      setFormMessage(resetMessage, "Токен мен кемінде 12 таңбалы жаңа құпиясөзді енгізіңіз.", true);
+      return;
+    }
+    try {
+      const result = await postJson(`${window.MAMANBOL_AUTH_ENDPOINT}/password-reset/confirm`, { token, newPassword });
+      setFormMessage(resetMessage, result.message || "Құпиясөз жаңартылды.");
+    } catch (error) {
+      setFormMessage(resetMessage, error.message, true);
+    }
+  });
+
   if (loginForm) {
     loginForm.addEventListener("submit", async (event) => {
       event.preventDefault();
@@ -433,11 +831,17 @@ function setupAuthDialog() {
     const submitButton = resetForm.querySelector('button[type="submit"]');
     submitButton.disabled = true;
     try {
-      await postJson(`${window.MAMANBOL_AUTH_ENDPOINT}/password-reset`, { email });
+      const result = await postJson(`${window.MAMANBOL_AUTH_ENDPOINT}/password-reset`, { email });
+      if (result.testResetToken) {
+        const tokenField = document.getElementById("resetToken");
+        if (tokenField) tokenField.value = result.testResetToken;
+        setFormMessage(resetMessage, "Тест режиміндегі токен жасалды. Жаңа құпиясөзді енгізіп, төмендегі батырманы бас.");
+      } else {
       setFormMessage(
         resetMessage,
         "Егер осы поштаға аккаунт тіркелген болса, қалпына келтіру нұсқаулығы жіберіледі."
       );
+      }
     } catch (error) {
       console.error("MamanBol құпиясөзді қалпына келтіру сұрауы орындалмады:", error);
       setFormMessage(resetMessage, "Сұрауды қазір орындау мүмкін болмады. Кейін қайталап көр.", true);
@@ -581,6 +985,21 @@ const careerDirections = {
   }
 };
 
+const testCatalog = {
+  career: { title: "Қызығушылық бағыты", premium: false, questions: 10 },
+  strengths: { title: "Қабілеттер профилі", premium: false, questions: 10 },
+  "work-style": { title: "Жұмыс стилі", premium: false, questions: 10 },
+  personality: { title: "Тұлғалық ерекшеліктер", premium: true, questions: 10 },
+  logic: { title: "Логикалық ойлау", premium: true, questions: 10 },
+  creativity: { title: "Шығармашылық қабілет", premium: true, questions: 10 },
+  it: { title: "IT бейімділігі", premium: true, questions: 10 },
+  medicine: { title: "Медицина бейімділігі", premium: true, questions: 10 },
+  business: { title: "Бизнес және басқару", premium: true, questions: 10 },
+  communication: { title: "Коммуникациялық дағдылар", premium: true, questions: 10 },
+  leadership: { title: "Көшбасшылық", premium: true, questions: 10 },
+  "career-fit": { title: "Кәсіби бағытты анықтау", premium: true, questions: 12 }
+};
+
 const quizAnswerChoices = [
   ["people", "Адамдарға көмектесу, тыңдау немесе түсіндіру", "organize"],
   ["creative", "Жаңа идея ойлап тауып, бір нәрсе жасау", "people"],
@@ -589,6 +1008,30 @@ const quizAnswerChoices = [
   ["organize", "Жоспар құрып, жұмысты реттеу", "analysis"],
   ["practical", "Қолмен жасап көру, құрастыру не жөндеу", "technology"]
 ];
+
+const testAnswerProfiles = {
+  career: ["Адамдарға көмектескенді", "Жаңа нәрсе жасағанды", "Құрал мен технологияны зерттеуді", "Деректерден заңдылық іздеуді", "Жоспарлап, ретті атқаруды", "Қолмен жасап, сынауды"],
+  strengths: ["Адамға түсіндіргенде", "Жаңа идеяны көрнекі бергенде", "Техникалық мәселені шешкенде", "Деректерге талдау жасағанда", "Жұмыс ретін құрғанда", "Құралды қолмен құрастырғанда"],
+  "work-style": ["Адамдармен бірге ойланып шешкенде", "Жаңа шешіммен эксперимент жасағанда", "Техникалық жүйені реттегенде", "Салыстырып, дәлел іздегенде", "Нақты уақыт кестесін сақтағанда", "Практикалық қадам жасауға көшкенде"],
+  personality: ["Адамдармен ашық сөйлескенде", "Идеяны өзіндік қылып бергенде", "Жаңа жүйені ұйғара барғанда", "Факті мен дерекке сүйенгенде", "Кезең-кезеңін жоспарлағанда", "Практикалық істі ертерек жасағанда"],
+  logic: ["Сұрақты адам көзқарасынан қарағанда", "Шешімді креативті болжап көргенде", "Логика мен код тәртібін қолданғанда", "Ережелер мен деректерді талдағанда", "Кесте мен қадамды жүйелегенде", "Тәжірибемен тексергенде"],
+  creativity: ["Идеяны адамдарға қатысты ойлағанда", "Бір нәрсенің жаңа түрін жасағанда", "Интерфейс пен цифрлық құрал жасап көргенде", "Тақырыпты салыстырып үлгі іздегенде", "Жобаның жоспарын өз нұсқамағыңда құрғанда", "Материалды қолмен жасағанда"],
+  it: ["Қолданушының сұрағын үйренуде", "Көрнекі интерфейс жасауда", "Код пен жүйе жазуда", "Логика мен деректі талдауда", "Жобаны бөлімдерге бөлуде", "Құрылғыны құрастыруда"],
+  medicine: ["Адамды тыңдап, қолдауда", "Денсаулық хабарын көрнекі түсіндіруде", "Цифрлық құрал мен анықтаманы пайдалануда", "Зерттеу дерегін талдауда", "Тексеру тізімін сақтауда", "Зертханалық практиканы орындауда"],
+  business: ["Клиентті тыңдауда", "Жарнама идеясы жасауда", "Сервис жүйесін цифрландыруда", "Сандар мен нарықты талдауда", "Жоба жоспары мен жоспарлауында", "Жұмыс процесін практикалық сынауда"],
+  communication: ["Жағымды қарым-қатынас жасауда", "Өз ойыңды көрнекі жеткізуде", "Техникалық ақпаратты түсіндіруде", "Сұрақ пен дәлелге талдауда", "Келісім кезеңін ұйымдастыруда", "Практикалық рөлге өтуде"],
+  leadership: ["Команда мүшесін қолдауда", "Жаңа идеямен шабыттандыруда", "Техникалық шешімге бағыт беруде", "Дерекке сүйеніп шешім қабылдауда", "Міндет пен уақытты бөлуде", "Істі қолмен бастауда"],
+  "career-fit": ["Адамдарға пайдалы болуда", "Шығармашылықпен жаңа өнім жасауда", "Цифрлық жүйе құруда", "Ғылыми дерек талдауда", "Жобаны басқаруда", "Практикалық шеберлікте"]
+};
+
+function getTestAnswerChoices(testType) {
+  const profile = testAnswerProfiles[testType] || testAnswerProfiles.career;
+  return quizAnswerChoices.map(([value, genericLabel, related], index) => [
+    value,
+    profile[index] ? `${profile[index]} — маған жақын` : genericLabel,
+    related
+  ]);
+}
 
 function createQuizQuestion(question) {
   return { question, answers: quizAnswerChoices };
@@ -630,6 +1073,116 @@ const quizCatalog = {
     "Топта келіспеушілік болса, не көмектеседі?",
     "Жұмыс біткенін қалай тексересің?",
     "Қандай кері байланыс саған пайдалы?"
+  ].map(createQuizQuestion),
+  personality: [
+    "Жаңа топта алдымен не істейсің?",
+    "Белгісіз жағдайға кездессең қалай әрекет етесің?",
+    "Жоспар өзгерсе не сезесің?",
+    "Ұзақ жобада өзіңді не ұстайды?",
+    "Қиын шешім алдында қандай дерек іздейсің?",
+    "Көпшіліктің пікірімен келіспесең не істейсің?",
+    "Күнделікті жүйелі жұмыс саған?",
+    "Сезіміңе не фактілерге көбірек сүйенесің?",
+    "Қарым-қатынаста қайсын бағалайсың?",
+    "Рөлдер бөлінбесе өзің үшін не таңдайсың?"
+  ].map(createQuizQuestion),
+  logic: [
+    "Құбылыстың себебін анықтау үшін не істейсің?",
+    "Күрделі есепте алғашқы қадамың?",
+    "Екі нұсқаны салыстырғанда нені тексересің?",
+    "Үлгі көріп, келесі нәтижені болжай аласың ба?",
+    "Дәлелсіз қорытындыға не істейсің?",
+    "Деректер қайшы болса қалай шешесің?",
+    "Пазлға берілгенде қай тәсілді қолданасың?",
+    "Мәселені шешу реті саған маңызды ма?",
+    "Көп ақпараттан негізгісін қалай бөлесің?",
+    "Шешімнің қатесін қалай тексересің?"
+  ].map(createQuizQuestion),
+  creativity: [
+    "Әдеттен тыс идеялар ойлағанда қандай сезім?",
+    "Бір мәселені шешудің жаңа жолын іздей аласың ба?",
+    "Сурет, жазу немесе дизайндық шешім саған жақын ба?",
+    "Бір идеяны бірнеше нұсқаға айналдыру қызық па?",
+    "Үлгісі бар тапсырмада өзіндік ерекшелік қоса аласың ба?",
+    "Шығармашылық жобаны қай кезеңде бастайсың?",
+    "Критикаға идеяңды қайта құру қызықпа?",
+    "Жаңа форматпен тәжірибе жасауды ұнатасың ба?",
+    "Идеяны көрнекі көрсету саған оңай ма?",
+    "Кейінге қалдыру емес, қазір жасап көру дұрыс па?"
+  ].map(createQuizQuestion),
+  it: [
+    "Компьютерлік жүйе бұзылса қалай тексересің?",
+    "Бір алгоритмнің қадамдарын құруға қызығасың ба?",
+    "Веб-сайттың интерфейсін жақсартуды ұнатасың ба?",
+    "Жаңа бағдарламаны үйрену саған ыңғайлы ма?",
+    "Деректерден заңдылық табу қызық па?",
+    "Қателерді логикамен іздеу ұнай ма?",
+    "Қауіпсіздік ережелерін есте сақтау қажет пе?",
+    "Жобаға шағын автоматтандыру қосар ма едің?",
+    "Құралдың ішкі жұмысы саған қызық па?",
+    "Техникалық мәселені басқаларға түсіндірсең?"
+  ].map(createQuizQuestion),
+  medicine: [
+    "Адамға күтім жасаудың нақты жолын үйренгің келе ме?",
+    "Биология мен химиядан қиын сұрақтарды зерттеу ұнай ма?",
+    "Дәл нұсқаулыққа мұқият сақай аласың ба?",
+    "Адамдармен эмпатиялы сөйлесу саған жақын ба?",
+    "Стрессті жағдайда жауапкершілікті сақтайсың ба?",
+    "Тәжірибелі маманның нұсқауын мұқият орындауға дайынсың ба?",
+    "Ұзақ оқу мен практиканы жалғастыра аласың ба?",
+    "Денсаулыққа қатысты дерек тексеруді ұнатасың ба?",
+    "Зертханалық дәлдік саған қызық па?",
+    "Медициналық ережелерді есте сақтауға дайынсың ба?"
+  ].map(createQuizQuestion),
+  business: [
+    "Нарықтағы адамның сұранысын зерттеуді ұнатасың ба?",
+    "Бюджет жоспарлауда нақты сандармен жұмыс істейсің бе?",
+    "Жобаның мақсаты мен мерзімін белгілейсің бе?",
+    "Топтық шешімді талқылауға дайынсың ба?",
+    "Қауіптер мен мүмкіндіктерді салыстыра аласың ба?",
+    "Клиентке қысқа әрі сенімді хабар жазасың ба?",
+    "Өнімнің нәтижесін дерекпен бағалайсың ба?",
+    "Кері байланысқа жоспарды өзгертесің бе?",
+    "Көпшіліктің әртүрлі ойына ортақ шешім табасың ба?",
+    "Жаңадан идея жасап, оны сынап көргің келе ме?"
+  ].map(createQuizQuestion),
+  communication: [
+    "Қиын әңгімені бастар алдында ойыңды қалай ұйымдастырасың?",
+    "Басқа адамның сөзін толық тыңдай аласың ба?",
+    "Күрделі ойды қысқа мысалмен түсіндіре аласың ба?",
+    "Топта келісімге қалай жетесің?",
+    "Қарсы пікірді құрметпен айта аласың ба?",
+    "Аудиторияның көңілін сезіп, баяндауды өзгерте аласың ба?",
+    "Жазбаша хабарда тілдің түсінікті болуын тексересің бе?",
+    "Қызықты сұрақтар қоюды ұнатасың ба?",
+    "Келіспеушілікті шешуге ашықсың ба?",
+    "Басқаның жетістігін бағалай аласың ба?"
+  ].map(createQuizQuestion),
+  leadership: [
+    "Командада мақсатты анықтау сенің рөлің бола ма?",
+    "Әр адамға нақты міндет бөліп бере аласың ба?",
+    "Мүшелердің күшті жақтарын көре аласың ба?",
+    "Шешімді дерекпен қабылдауға тырысасың ба?",
+    "Жауапкершілік жағдайында өзіңді ұстай аласың ба?",
+    "Кешігуді немесе қатені ерте байқай аласың ба?",
+    "Команданың мотивациясын сақтауға дайынсың ба?",
+    "Шешімнің нәтижесін кейін қайта тексересің бе?",
+    "Келіспеушілікте әділ байланыс орнатасың ба?",
+    "Мәселені жауапты түрде жеке шешуге дайынсың ба?"
+  ].map(createQuizQuestion),
+  "career-fit": [
+    "Адамға қолдау көрсететін жұмысты ұнатасың ба?",
+    "Техникалық жүйелермен жұмыс істейсің бе?",
+    "Шығармашылық идеялар сенің күшің бе?",
+    "Деректер мен есептерді талдауды ұнатасың ба?",
+    "Іс жоспарын құру саған ыңғайлы ма?",
+    "Практикалық тапсырма орындағың келе ме?",
+    "Қиын пәнді терең зерттеуге дайынсың ба?",
+    "Аудиторияға жобаны түсіндіру қызық па?",
+    "Командада серіктес ретінде болғың келе ме?",
+    "Жаңа құралды тез меңгересің бе?",
+    "Салу, сынау және жақсартуды ұнатасың ба?",
+    "Болашақта ұзақ дамитын мамандықты таңдар ма едің?"
   ].map(createQuizQuestion)
 };
 
@@ -684,9 +1237,28 @@ function setupQuiz() {
       const labels = {
         career: "Қызығушылық тесті",
         strengths: "Қабілет тесті",
-        "work-style": "Жұмыс стилі тесті"
+        "work-style": "Жұмыс стилі тесті",
+        personality: "Тұлғалық ерекшеліктер тесті",
+        logic: "Логикалық ойлау тесті",
+        creativity: "Шығармашылық қабілет тесті",
+        it: "IT бейімділік тесті",
+        medicine: "Медицина бейімділік тесті",
+        business: "Бизнес және басқару тесті",
+        communication: "Коммуникациялық дағдылар тесті",
+        leadership: "Көшбасшылық тесті",
+        "career-fit": "Кәсіби бағытты анықтау тесті"
       };
       resumeButton.setAttribute("aria-label", `Жалғастыру: ${labels[draft.type]}`);
+    }
+
+    async function hasPremiumAccess(type) {
+      if (!testCatalog[type]?.premium) return true;
+      try {
+        const response = await fetch("/api/subscriptions", { credentials: "same-origin" });
+        return response.ok ? Boolean((await response.json()).premium) : false;
+      } catch {
+        return false;
+      }
     }
   }
 
@@ -726,17 +1298,38 @@ function setupQuiz() {
   syncResumeButton();
 
   document.querySelectorAll("[data-start-test]").forEach((button) => {
-    button.addEventListener("click", () => {
+    button.addEventListener("click", async () => {
       const type = quizCatalog[button.dataset.startTest]
         ? button.dataset.startTest
         : "career";
+      const meta = testCatalog[type];
+      if (meta?.premium) {
+        const premium = await hasPremiumAccess(type);
+        if (!premium) {
+          showToast("Бұл тест Premium мүмкіндігі. Жазылымға өтінім бер немесе админ растасынан кейін қолжетімді болады.", "error");
+          if (window.location.pathname.endsWith("tests.html")) {
+            window.location.href = "MamanBol.html#plans";
+          } else if (window.location.pathname.endsWith("MamanBol.html") || window.location.pathname.endsWith("index.html")) {
+            window.location.href = "subscription.html";
+          } else {
+            document.getElementById("premiumNotice")?.focus();
+          }
+          return;
+        }
+      }
       startQuiz(type, null);
     });
   });
 
-  resumeButton?.addEventListener("click", () => {
+  resumeButton?.addEventListener("click", async () => {
     const draft = readDraft();
-    if (draft) startQuiz(draft.type, draft);
+    if (draft) {
+      if (!(await hasPremiumAccess(draft.type))) {
+        showToast("Бұл тест Premium мүмкіндігі. Жазылымға өту үшін Premium бетін аш.", "error");
+        return;
+      }
+      startQuiz(draft.type, draft);
+    }
   });
 
   dialog.querySelectorAll("[data-close-dialog]").forEach((button) => {
@@ -836,7 +1429,7 @@ function setupQuiz() {
     legend.textContent = "Бір жауапты таңда:";
     options.append(legend);
 
-    current.answers.forEach(([value, labelText], optionIndex) => {
+    getTestAnswerChoices(quizState.type).forEach(([value, labelText], optionIndex) => {
       const label = document.createElement("label");
       label.className = "quiz-option";
 
@@ -875,6 +1468,24 @@ function setupQuiz() {
       }
     });
 
+    const testWeights = {
+      personality: { people: 1.2, organize: 1.1, analysis: 0.8 },
+      logic: { analysis: 1.5, technology: 1.2, organize: 0.8 },
+      creativity: { creative: 1.6, people: 0.7, technology: 0.6 },
+      it: { technology: 1.7, analysis: 1.3, practical: 0.7 },
+      medicine: { people: 1.5, analysis: 1.2, practical: 0.7 },
+      business: { organize: 1.6, people: 1.1, analysis: 0.9 },
+      communication: { people: 1.7, organize: 1.0, creative: 0.6 },
+      leadership: { organize: 1.7, people: 1.2, analysis: 0.7 },
+      "career-fit": { technology: 1.1, analysis: 1.1, people: 1.1, creative: 1.1, organize: 1.1, practical: 1.1 }
+    };
+    const weights = testWeights[quizState.type];
+    if (weights) {
+      Object.entries(weights).forEach(([key, weight]) => {
+        if (Object.prototype.hasOwnProperty.call(scores, key)) scores[key] *= weight;
+      });
+    }
+
     const rankedDirections = Object.entries(scores)
       .map(([key, score]) => ({ key, score }))
       .sort((first, second) => second.score - first.score);
@@ -882,16 +1493,25 @@ function setupQuiz() {
     const labels = {
       career: "Қызығушылық тесті",
       strengths: "Қабілет тесті",
-      "work-style": "Жұмыс стилі тесті"
+      "work-style": "Жұмыс стилі тесті",
+      personality: "Тұлғалық ерекшеліктер тесті",
+      logic: "Логикалық ойлау тесті",
+      creativity: "Шығармашылық қабілет тесті",
+      it: "IT бейімділік тесті",
+      medicine: "Медицина бейімділік тесті",
+      business: "Бизнес және басқару тесті",
+      communication: "Коммуникациялық дағдылар тесті",
+      leadership: "Көшбасшылық тесті",
+      "career-fit": "Кәсіби бағытты анықтау тесті"
     };
     const directions = rankedDirections.map(({ key, score }) => ({
         key,
         title: careerDirections[key].title,
         score,
         total: quizState.questions.length,
-        percent: Math.round(score / quizState.questions.length * 100)
+        percent: Math.max(0, Math.min(100, Math.round(score / quizState.questions.length * 100)))
       }));
-    const recommendations = rankedDirections.filter(({ score }) => score > 0).slice(0, 3);
+    const recommendations = rankedDirections.filter(({ score }) => score > 0).slice(0, 5);
 
     resultText.replaceChildren();
     const intro = document.createElement("p");
@@ -920,8 +1540,30 @@ function setupQuiz() {
     });
     resultText.append(scoreList);
 
+    const skillScores = {
+      "Қарым-қатынас": scores.people,
+      "Логикалық ойлау": scores.analysis + scores.technology,
+      "Шығармашылық": scores.creative,
+      "Көшбасшылық": scores.organize,
+      "Техникалық қабілет": scores.technology + scores.practical
+    };
+    const chart = document.createElement("div");
+    chart.className = "ability-chart";
+    const chartTitle = document.createElement("h4");
+    chartTitle.textContent = "Негізгі қабілеттер профилі";
+    chart.append(chartTitle);
+    Object.entries(skillScores).forEach(([title, score]) => {
+      const max = quizState.questions.length * 2;
+      const percent = Math.max(8, Math.min(100, Math.round(score / max * 100)));
+      const row = document.createElement("div");
+      row.className = "ability-row";
+      row.innerHTML = `<span>${title}</span><div class="ability-track" role="progressbar" aria-label="${title}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${percent}"><span style="width:${percent}%"></span></div><strong>${percent}%</strong>`;
+      chart.append(row);
+    });
+    resultText.append(chart);
+
     const recommendationHeading = document.createElement("h4");
-    recommendationHeading.textContent = "Ұпайы жоғары бағыттарды зерттеп көр";
+    recommendationHeading.textContent = "Сенің жауаптарыңа негізделген топ бағыттар";
     const recommendationList = document.createElement("ul");
     recommendations.forEach(({ key, score }) => {
       const item = document.createElement("li");
@@ -949,6 +1591,41 @@ function setupQuiz() {
     });
     resultText.append(recommendationHeading, recommendationList);
 
+    const professionHeading = document.createElement("h4");
+    professionHeading.textContent = "Ең сәйкес 5 мамандық";
+    const professionList = document.createElement("div");
+    professionList.className = "recommended-professions";
+    const uniqueProfessions = [];
+    recommendations.forEach(({ key }) => {
+      (careersForDirection[key] || []).forEach((title) => {
+        const profession = professionComparisons.find((item) => item.title === title);
+        if (profession && !uniqueProfessions.some((item) => item.id === profession.id)) {
+          uniqueProfessions.push(profession);
+        }
+      });
+    });
+    uniqueProfessions.slice(0, 5).forEach((profession) => {
+      const note = professionNotes[profession.title];
+      const card = document.createElement("article");
+      card.className = "recommended-profession";
+      const heading = document.createElement("h5");
+      const link = document.createElement("a");
+      link.href = `profession.html?id=${encodeURIComponent(profession.id)}`;
+      link.textContent = profession.title;
+      heading.append(link);
+      const reason = document.createElement("p");
+      reason.textContent = `${profession.title} таңдауларыңдағы ${profession.direction.toLocaleLowerCase("kk-KZ")} бағытымен және көрсетілген дағдылармен сәйкес келеді.`;
+      const subjects = document.createElement("p");
+      subjects.innerHTML = `<strong>Зерттейтін пәндер:</strong> ${profession.details.subjects}`;
+      const skills = document.createElement("p");
+      skills.innerHTML = `<strong>Дамыту дағдылары:</strong> ${note?.skills || profession.details.skills}`;
+      const institutions = document.createElement("p");
+      institutions.innerHTML = "<strong>Оқу жолы:</strong> Нақты бағдарламаны Л.Н. Гумилев атындағы ЕҰУ, Әл-Фараби атындағы ҚазҰУ немесе сәйкес мамандық бойынша салалық университет/колледждің ресми сайтынан тексер.";
+      card.append(heading, reason, subjects, skills, institutions);
+      professionList.append(card);
+    });
+    resultText.append(professionHeading, professionList);
+
     const nextStep = document.createElement("p");
     nextStep.textContent =
       "Ұпай тең болса, екі не бірнеше бағытты қатар қара. Ақпаратты оқып, шағын тапсырма жасап немесе осы саладағы адаммен сөйлесіп көр.";
@@ -960,6 +1637,7 @@ function setupQuiz() {
       id: createId(),
       type: quizState.type,
       label: labels[quizState.type] || "Мамандық тесті",
+      answers: quizState.answers.slice(),
       scores: directions,
       recommendations: recommendations.map(({ key, score }) => ({
         key,
@@ -1056,7 +1734,7 @@ const faqCategories = [
     questions: [
       {
         question: "MamanBol Plus жазылымын сатып алуға бола ма?",
-        answer: "Жоқ. Жазылым мен төлем қабылдау жүйесі қосылмаған; көрсетілген жоспарлар — үлгі демо."
+        answer: "Нақты провайдер қосылмағанша төлем жасалмайды. Тарифпен тест checkout және төлем тарихы ашылады, бірақ Premium тек расталған payment webhook немесе ақылы provider нәтижесі арқылы ашылады."
       },
       {
         question: "Карта дерегін енгізу керек пе?",
@@ -1074,15 +1752,15 @@ const faqCategories = [
     questions: [
       {
         question: "Тест нәтижесі мен профиль қайда сақталады?",
-        answer: "Қазір олар осы браузердің localStorage қоймасында сақталады және басқа құрылғыға өздігінен көшпейді. Нақты аккаунтпен синхрондау әлі жоқ."
+        answer: "Аккаунтқа кірген болса, профиль және тест нәтижесі SQLite серверінде де сақталады. Тіркелмеген болса дерек осы браузердің localStorage қоймасында ғана қалады."
       },
       {
         question: "Құпиясөз браузерде сақтала ма?",
-        answer: "Жоқ. Құпиясөз localStorage-ға жазылмайды. Сервер қосылғанда оны тек HTTPS арқылы жіберіп, серверде Argon2id не bcrypt сияқты қауіпсіз алгоритммен хэштеу керек."
+        answer: "Жоқ. Құпиясөз браузер қоймасында сақталмайды. Серверде bcrypt хэшін сақтайды және сессия cookie арқылы беріледі."
       },
       {
         question: "Қалпына келтіру хаты қалай қауіпсіз жіберілуі керек?",
-        answer: "Сервер кездейсоқ бір реттік токен жасап, тек хэшін шектеулі мерзімге (мысалы, 30 минут) сақтайды. Токен қолданылғанда не уақыты біткенде жарамсыз болуы керек. Хатты серверден транзакциялық email қызметі жібереді; email/API кілті құпия орта айнымалысында сақталады. Қазір бұл сервер іске қосылмаған."
+        answer: "Сервер кездейсоқ бір реттік токен жасап, тек хэшін шектеулі 30 минутқа сақтайды. Токен қолданылғанда не уақыты біткенде жарамсыз болады. Өндірісте хатты транзакциялық email қызметі жіберу керек; қазір тест режимінде хэшті сервер сақтайды."
       }
     ]
   }
@@ -1718,7 +2396,9 @@ function setupProfile() {
     const profile = {
       name: String(data.get("name") || "").trim(),
       grade: String(data.get("grade") || ""),
-      interests: String(data.get("interests") || "").trim()
+      interests: String(data.get("interests") || "").trim(),
+      phone: String(data.get("phone") || "").trim(),
+      avatarUrl: String(data.get("avatarUrl") || "").trim()
     };
 
     try {
@@ -1765,11 +2445,89 @@ function setupProfile() {
 
   loadProfileForm();
   renderProfileData();
+  setupPasswordChange();
+  loadServerProfile();
+  setupAccountActions();
 }
 
 function openDialog(dialog) {
   if (typeof dialog.showModal === "function") dialog.showModal();
   else dialog.setAttribute("open", "");
+}
+
+function setupAccountActions() {
+  document.getElementById("logoutAccountButton")?.addEventListener("click", async () => {
+    try {
+      await postJson("/api/auth/logout", {});
+      showToast("Аккаунттан шықтыңыз.");
+      window.location.reload();
+    } catch (error) {
+      showToast(error.message, "error");
+    }
+  });
+
+  document.getElementById("deleteAccountButton")?.addEventListener("click", async () => {
+    if (!window.confirm("Аккаунт және сервердегі деректер өшірілсін бе?")) return;
+    try {
+      const response = await fetch("/api/profile", { method: "DELETE", credentials: "same-origin" });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.message);
+      localStorage.clear();
+      showToast(result.message);
+      window.location.href = "MamanBol.html";
+    } catch (error) {
+      showToast(error.message, "error");
+    }
+  });
+}
+
+function setupPasswordChange() {
+  const form = document.getElementById("passwordChangeForm");
+  if (!form) return;
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const currentPassword = String(data.get("currentPassword") || "");
+    const newPassword = String(data.get("newPassword") || "");
+    const confirmPassword = String(data.get("confirmNewPassword") || "");
+    const message = document.getElementById("passwordChangeMessage");
+    if (newPassword.length < 12) {
+      setFormMessage(message, "Жаңа құпиясөз кемінде 12 таңба болуы керек.", true);
+      return;
+    }
+    if (newPassword !== confirmPassword) {
+      setFormMessage(message, "Жаңа құпиясөздер сәйкес келмейді.", true);
+      return;
+    }
+    try {
+      const response = await fetch("/api/auth/password", {
+        method: "POST",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({ currentPassword, newPassword })
+      });
+      const result = await response.json();
+      setFormMessage(message, result.message || (response.ok ? "Құпиясөз жаңартылды." : "Құпиясөзді өзгерту мүмкін болмады."), !response.ok);
+      if (response.ok) form.reset();
+    } catch {
+      setFormMessage(message, "Аккаунтқа кіріп, әрекетті қайталаңыз.", true);
+    }
+  });
+}
+
+async function loadServerProfile() {
+  try {
+    const response = await fetch("/api/profile", { credentials: "same-origin" });
+    if (!response.ok) return;
+    const data = await response.json();
+    if (!data.user) return;
+    const name = document.getElementById("profileName");
+    const phone = document.getElementById("profilePhone");
+    const avatar = document.getElementById("profileAvatar");
+    if (name && !name.value) name.value = data.user.name || "";
+    if (phone) phone.value = data.user.phone || "";
+    if (avatar) avatar.value = data.user.avatarUrl || "";
+  } catch {}
 }
 
 function loadProfileForm() {
@@ -2204,6 +2962,21 @@ async function getAssistantReply(message) {
 
 function getLocalAssistantReply(message) {
   const text = message.toLocaleLowerCase("kk-KZ");
+  const latestResults = readLocalArray("mamanbol_results_v1");
+  const latest = latestResults[0];
+  if (/(нәтиже|ұсыныс|мамандық|тест)/u.test(text) && latest) {
+    const topScores = (Array.isArray(latest.scores) ? latest.scores : [])
+      .slice(0, 3)
+      .map((item) => item.title)
+      .filter(Boolean);
+    const professions = (Array.isArray(latest.recommendations) ? latest.recommendations : [])
+      .slice(0, 3)
+      .map((item) => item.title)
+      .filter(Boolean);
+    if (topScores.length) {
+      return `Соңғы тестіңде жоғары бағыттар: ${topScores.join(", ")}. Сенің жауаптарыңа негізделген бағыттарды ${professions.length ? professions.join(", ") : "профильдегі ұсыныстар"} арқылы салыстырып, пәндер мен дағдыларды зерттеуге болады.`;
+    }
+  }
 
   if (/(дәрігер|медицина|емдеу|биология)/u.test(text)) {
     return "Медицина бағытын зерттеп көр: дәрігер, зертханашы, фармацевт сияқты мамандықтар бар. Саған биология мен адамдарға көмектесу қызық па?";
@@ -2246,12 +3019,98 @@ function getLocalAssistantReply(message) {
 
 function setupSubscriptionButtons() {
   document.querySelectorAll("[data-select-plan]").forEach((button) => {
-    button.addEventListener("click", () => {
-      showToast(
-        "Жазылым жоспары таңдалды. Төлем қабылдау үшін төлем жүйесін серверге қосу керек."
-      );
+    button.addEventListener("click", async () => {
+      button.disabled = true;
+      try {
+        const idempotencyKey = `checkout-${createId()}`;
+        const result = await postJson("/api/subscriptions/checkout", {
+          plan: button.dataset.selectPlan === "yearly" ? "yearly" : "monthly",
+          idempotencyKey
+        });
+        showToast(result.message || "Төлем нұсқасы жасалды.");
+      } catch (error) {
+        showToast(error.message || "Жазылым үшін аккаунтқа кіру қажет.", "error");
+      } finally {
+        button.disabled = false;
+      }
     });
   });
+}
+
+async function setupMonetization() {
+  try {
+    const response = await fetch("/api/plans", { credentials: "same-origin" });
+    if (!response.ok) return;
+    const { plans } = await response.json();
+    const byKey = Object.fromEntries(plans.map((plan) => [plan.key, plan]));
+    document.querySelectorAll("[data-plan-card]").forEach((card) => {
+      const plan = byKey[card.dataset.planCard];
+      if (plan) {
+        const price = card.querySelector("[data-plan-price]");
+        if (price) price.textContent = plan.price === 0 ? "0 ₸" : `${plan.price.toLocaleString("kk-KZ")} ₸`;
+      }
+    });
+  } catch {}
+}
+
+async function setupProfileBilling() {
+  const container = document.getElementById("profileBilling");
+  if (!container) return;
+  try {
+    const [subscriptionResponse, paymentsResponse] = await Promise.all([
+      fetch("/api/subscriptions", { credentials: "same-origin" }),
+      fetch("/api/payments", { credentials: "same-origin" })
+    ]);
+    if (!subscriptionResponse.ok || !paymentsResponse.ok) {
+      container.append(createTextElement("p", "Жазылым тарихын көру үшін аккаунтқа кіріңіз."));
+      return;
+    }
+    const subscriptionData = await subscriptionResponse.json();
+    const paymentsData = await paymentsResponse.json();
+    container.replaceChildren();
+
+    const subscription = subscriptionData.subscription;
+    if (subscription) {
+      container.append(createTextElement("p",
+        `Жазылым: ${subscription.plan === "yearly" ? "Premium Yearly" : "Premium Monthly"} · ${subscription.status === "active" ? "Белсенді" : "Күтілуде"}`
+      ));
+      container.append(createTextElement("p", `Аяқталу күні: ${subscription.endsAt || "Көрсетілмеген"}`));
+      if (subscription.cancelAtPeriodEnd) {
+        container.append(createTextElement("p", "Ағымдағы кезеңнің соңында жазылым тоқтайды."));
+      }
+      const cancelButton = document.createElement("button");
+      cancelButton.type = "button";
+      cancelButton.className = "button button-outline";
+      cancelButton.textContent = subscription.cancelAtPeriodEnd ? "Тоқтатуды күту" : "Жазылымды басқару";
+      cancelButton.addEventListener("click", async () => {
+        const result = await fetch(`/api/subscriptions/${subscription.id}/cancel`, {
+          method: "POST",
+          credentials: "same-origin",
+          headers: { "Content-Type": "application/json" }
+        }).then((response) => response.json()).catch(() => ({ message: "Сұрауды орындау мүмкін болмады." }));
+        showToast(result.message);
+      });
+      container.append(cancelButton);
+    } else {
+      container.append(createTextElement("p", "Белсенді Premium жазылым жоқ."));
+    }
+
+    const history = document.createElement("div");
+    history.className = "payment-history";
+    if (!paymentsData.payments.length) {
+      history.append(createTextElement("p", "Төлем тарихы бос."));
+    } else {
+      paymentsData.payments.forEach((payment) => {
+        const row = document.createElement("div");
+        row.className = "payment-history-row";
+        row.textContent = `#${payment.id} · ${payment.amount.toLocaleString("kk-KZ")} ₸ · ${payment.status}`;
+        history.append(row);
+      });
+    }
+    container.append(history);
+  } catch {
+    container.append(createTextElement("p", "Жазылым деректері жүктелмеді."));
+  }
 }
 
 function setupCareerCatalog() {
@@ -2877,6 +3736,155 @@ function setupLegalPages() {
 
 const ADMIN_CONTENT_KEY = "mamanbol_admin_content_v1";
 let adminEditingId = null;
+
+function setupPlanAdmin() {
+  const form = document.getElementById("planAdminForm");
+  if (!form) return;
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const key = data.get("key");
+    try {
+      const response = await fetch(`/api/admin/plans/${encodeURIComponent(key)}`, {
+        method: "PUT",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: data.get("name"),
+          price: Number(data.get("price")),
+          periodDays: Number(data.get("periodDays")),
+          active: data.get("active") === "on"
+        })
+      });
+      const result = await response.json();
+      setFormMessage(document.getElementById("planAdminMessage"), result.message || (response.ok ? "Сақталды." : "Қате."), !response.ok);
+      if (response.ok) setupMonetization();
+    } catch (error) {
+      setFormMessage(document.getElementById("planAdminMessage"), "Тарифті сақтау мүмкін болмады.", true);
+    }
+  });
+}
+
+function setupServerAdminPanel() {
+  const panel = document.getElementById("serverAdminPanel");
+  if (!panel) return;
+  document.querySelectorAll("[data-admin-section]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const section = button.dataset.adminSection;
+      document.querySelectorAll(".admin-resource-section").forEach((element) => {
+        element.hidden = element.id !== {
+          overview: "adminOverviewSection",
+          users: "adminUsersSection",
+          commerce: "adminCommerceSection",
+          billing: "adminBillingSection"
+        }[section];
+      });
+      document.querySelectorAll("[data-admin-section]").forEach((item) => item.classList.toggle("is-active", item === button));
+    });
+  });
+  fetch("/api/auth/me", { credentials: "same-origin" })
+    .then((response) => response.json())
+    .then(async (result) => {
+      if (!result.user || result.user.role !== "admin") {
+        document.getElementById("serverAdminStatus").textContent =
+          "Админ ретінде кіріп, тарифтер мен төлемдер тарихын көріңіз.";
+        panel.hidden = false;
+        return;
+      }
+      document.getElementById("serverAdminStatus").textContent =
+        `Кірген әкімші: ${result.user.name}`;
+      const [statsResponse, usersResponse, plansResponse, paymentsResponse, subscriptionsResponse, booksResponse, ordersResponse] = await Promise.all([
+        fetch("/api/admin/stats", { credentials: "same-origin" }),
+        fetch("/api/admin/users", { credentials: "same-origin" }),
+        fetch("/api/admin/plans", { credentials: "same-origin" }),
+        fetch("/api/admin/payments", { credentials: "same-origin" }),
+        fetch("/api/admin/subscriptions", { credentials: "same-origin" }),
+        fetch("/api/admin/books", { credentials: "same-origin" }),
+        fetch("/api/admin/orders", { credentials: "same-origin" })
+      ]);
+      const stats = statsResponse.ok ? (await statsResponse.json()).stats : {};
+      const users = usersResponse.ok ? (await usersResponse.json()).users : [];
+      const plans = plansResponse.ok ? (await plansResponse.json()).plans : [];
+      const payments = paymentsResponse.ok ? (await paymentsResponse.json()).payments : [];
+      const subscriptions = subscriptionsResponse.ok ? (await subscriptionsResponse.json()).subscriptions : [];
+      const books = booksResponse.ok ? (await booksResponse.json()).books : [];
+      const orders = ordersResponse.ok ? (await ordersResponse.json()).orders : [];
+      const overview = document.getElementById("serverAdminStats");
+      overview.replaceChildren();
+      Object.entries(stats).forEach(([key, value]) => {
+        const card = document.createElement("div");
+        card.className = "stat-item";
+        card.innerHTML = `<strong>${value}</strong><span>${escapeHtml(key)}</span>`;
+        overview.append(card);
+      });
+      const usersContainer = document.getElementById("serverAdminUsers");
+      usersContainer.replaceChildren();
+      users.slice(0, 50).forEach((user) => {
+        const row = document.createElement("article");
+        row.className = "admin-item";
+        row.innerHTML = `<strong>${escapeHtml(user.name)}</strong><p>${escapeHtml(user.email)} · ${escapeHtml(user.role)} · ${escapeHtml(user.status)}</p>`;
+        const statusSelect = document.createElement("select");
+        ["active", "disabled"].forEach((status) => {
+          const option = document.createElement("option");
+          option.value = status;
+          option.textContent = status === "active" ? "Белсенді" : "Тоқтатылған";
+          option.selected = user.status === status;
+          statusSelect.append(option);
+        });
+        statusSelect.addEventListener("change", async () => {
+          await fetch(`/api/admin/users/${user.id}`, {
+            method: "PATCH",
+            credentials: "same-origin",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ status: statusSelect.value })
+          });
+          showToast("Пайдаланушы күйі жаңартылды.");
+        });
+        row.append(statusSelect);
+        usersContainer.append(row);
+      });
+      const commerce = document.getElementById("serverAdminCommerce");
+      commerce.replaceChildren();
+      commerce.append(createTextElement("p", `Кітаптар: ${books.length} · Тапсырыстар: ${orders.length}`));
+      orders.slice(0, 30).forEach((order) => {
+        const row = document.createElement("article");
+        row.className = "admin-item";
+        row.innerHTML = `<strong>Тапсырыс №${order.id}</strong><p>${escapeHtml(order.customerName)} · ${Number(order.total).toLocaleString("kk-KZ")} ₸ · ${escapeHtml(order.status)}</p>`;
+        commerce.append(row);
+      });
+      const billing = document.getElementById("serverAdminBilling");
+      billing.replaceChildren();
+      plans.forEach((plan) => {
+        const row = document.createElement("article");
+        row.className = "admin-item";
+        row.innerHTML = `<strong>${escapeHtml(plan.name)}</strong><p>${Number(plan.price).toLocaleString("kk-KZ")} ₸ · ${plan.periodDays} күн · ${plan.active ? "Белсенді" : "Өшірулі"}</p>`;
+        billing.append(row);
+      });
+      billing.append(createTextElement("p", `Жазылымдар: ${subscriptions.length} · Төлемдер: ${payments.length}`));
+      const plansContainer = document.getElementById("serverAdminPlans");
+      const paymentsContainer = document.getElementById("serverAdminPayments");
+      const subscriptionsContainer = document.getElementById("serverAdminSubscriptions");
+      if (plansContainer) plansContainer.replaceChildren();
+      plans.forEach((plan) => {
+        const row = document.createElement("div");
+        row.className = "admin-item";
+        row.textContent = `${plan.key}: ${plan.name} · ${plan.price.toLocaleString("kk-KZ")} ₸ · ${plan.periodDays} күн · ${plan.active ? "қосулы" : "өшірулі"}`;
+        if (plansContainer) plansContainer.append(row);
+      });
+      if (paymentsContainer) paymentsContainer.replaceChildren(
+        createTextElement("p", payments.length ? `${payments.length} төлем жазбасы.` : "Төлемдер жоқ.")
+      );
+      if (subscriptionsContainer) subscriptionsContainer.replaceChildren(
+        createTextElement("p", subscriptions.length ? `${subscriptions.length} жазылым жазбасы.` : "Жазылымдар жоқ.")
+      );
+      panel.hidden = false;
+    })
+    .catch(() => {
+      document.getElementById("serverAdminStatus").textContent =
+        "Серверлік админ деректерін тексеру мүмкін болмады.";
+      panel.hidden = false;
+    });
+}
 
 function setupAdminPanel() {
   const dialog = document.getElementById("adminDialog");

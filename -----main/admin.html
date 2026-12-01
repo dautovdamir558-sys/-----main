@@ -20,7 +20,7 @@
       <nav class="main-nav" id="mainNav" aria-label="Негізгі мәзір">
         <a href="tests.html">Тесттер</a><a href="careers.html">Мамандықтар</a><a href="lessons.html">Сабақтар</a><a href="articles.html">Мақалалар</a><a href="profile.html">Профиль</a>
       </nav>
-      <div class="header-actions"><a class="button button-ghost" href="index.html">Басты бет</a><span class="badge">ҚОРҒАЛМАҒАН ДЕМО</span></div>
+      <div class="header-actions"><a class="button button-ghost" href="index.html">Басты бет</a><span class="badge">АДМИН РҰҚСАТЫ</span></div>
     </div>
   </header>
   <nav class="breadcrumbs container" aria-label="Нан үгіндісі">
@@ -33,10 +33,42 @@
     <div class="container admin-page">
       <p class="eyebrow">КЕЛЕСІ КЕЗЕҢ · СЕРВЕР ҚАЖЕТ</p>
       <h1 class="page-title">Контент басқару панелі</h1>
+      <section class="profile-panel" id="serverAdminPanel" hidden>
+        <div class="admin-dashboard-heading">
+          <div>
+            <p class="eyebrow">СЕРВЕРЛІК ПАНЕЛЬ</p>
+            <h2>MamanBol басқару орталығы</h2>
+          </div>
+          <span class="badge" id="adminSecurityBadge">Рұқсат тексерілуде</span>
+        </div>
+        <nav class="admin-resource-tabs" aria-label="Админ бөлімдері">
+          <button type="button" class="button button-outline" data-admin-section="overview">Статистика</button>
+          <button type="button" class="button button-outline" data-admin-section="users">Пайдаланушылар</button>
+          <button type="button" class="button button-outline" data-admin-section="commerce">Кітаптар және тапсырыс</button>
+          <button type="button" class="button button-outline" data-admin-section="billing">Жазылымдар және төлемдер</button>
+        </nav>
+        <p id="serverAdminStatus">Рұқсат тексерілуде…</p>
+        <section id="adminOverviewSection" class="admin-resource-section"><div class="admin-stats" id="serverAdminStats"></div></section>
+        <section id="adminUsersSection" class="admin-resource-section" hidden><h3>Пайдаланушылар</h3><div id="serverAdminUsers"></div></section>
+        <section id="adminCommerceSection" class="admin-resource-section" hidden><h3>Кітаптар және тапсырыстар</h3><div id="serverAdminCommerce"></div></section>
+        <section id="adminBillingSection" class="admin-resource-section" hidden><h3>Жазылымдар және төлемдер</h3><div id="serverAdminBilling"></div></section>
+        <h3>Тарифтер</h3><div id="serverAdminPlans"></div>
+        <form class="form" id="planAdminForm">
+          <label for="planAdminKey">Тариф</label>
+          <select id="planAdminKey" name="key"><option value="monthly">Premium Monthly</option><option value="yearly">Premium Yearly</option><option value="free">Free</option></select>
+          <label for="planAdminName">Атауы</label><input id="planAdminName" name="name" maxlength="80" required>
+          <label for="planAdminPrice">Баға (₸)</label><input id="planAdminPrice" name="price" type="number" min="0" max="10000000" required>
+          <label for="planAdminPeriod">Кезең (күн)</label><input id="planAdminPeriod" name="periodDays" type="number" min="0" max="3650" required>
+          <label><input id="planAdminActive" name="active" type="checkbox" checked> Тариф белсенді</label>
+          <button class="button button-primary" type="submit">Тарифті сақтау</button>
+          <p class="form-message" id="planAdminMessage"></p>
+        </form>
+        <h3>Жазылымдар</h3><div id="serverAdminSubscriptions"></div>
+        <h3>Төлем тарихы</h3><div id="serverAdminPayments"></div>
+      </section>
       <div class="admin-warning">
-        Бұл қорғалған әкімші интерфейсі емес. Серверде рөлмен қорғалған API бар, бірақ бұл бет оған қосылмаған:
-        мұндағы материалдар мен статистика тек браузердің localStorage қоймасында сақталады.
-        Кез келген келуші жергілікті демо деректерін өзгерте алады; олар сервердегі материалдарды өзгертпейді.
+        Жоғарыдағы тарифтер мен төлем деректері серверлік админ API-дан тексеріліп көтеріледі.
+        Төмендегі диалог тек бұрынғы браузердегі демо интерфейсі болып, оны жариялау деректерін өзгертпейді.
       </div>
       <section class="profile-panel">
         <h2>Қандай бөлігі қазір істейді?</h2>
@@ -48,9 +80,9 @@
         <button class="button button-primary" type="button" data-open-admin>Жергілікті демоны ашу</button>
       </section>
       <section class="profile-panel">
-        <h2>Қауіпсіз іске қосу үшін қажет</h2>
-        <p>Қазіргі серверде админ-рөл, bcrypt хэштеу, сессиялар, SQLite дерекқоры және қорғалған контент API бар. Бұл бетті сол API-ге қосу, өндірістік сессия қоймасын, әкімші әрекеттері журналын және жариялау құқықтарын тексеруді іске асыру қажет.</p>
-        <p>Бұл бетке нақты авторизация не серверлік статистика қосылмаған; ақылы жазылым мен контентті сайтқа жариялау да әзірге іске асырылмаған.</p>
+        <h2>Төлем провайдерін келесі кезеңде қосу</h2>
+        <p>Қазіргі жүйеде тест режимі бар: checkout жазбасы жасалады, бірақ нақты төлем орындалмайды және Premium ашылмайды.</p>
+        <p>Өндірістік провайдер үшін `.env`-тағы API кілттері мен webhook құпиясын, провайдердің ресми webhook және signature форматын сервер адаптеріне қосу қажет.</p>
       </section>
       <a class="text-link" href="index.html">← Басты бетке қайту</a>
     </div>
@@ -58,9 +90,9 @@
   <dialog class="modal" id="adminDialog" aria-labelledby="adminTitle">
     <div class="modal-inner">
       <button class="modal-close" type="button" data-close-dialog aria-label="Терезені жабу">×</button>
-      <p class="eyebrow">ЖЕРГІЛІКТІ ДЕМО</p>
-      <h2 id="adminTitle">Контент панелінің демосы</h2>
-      <p class="admin-warning">Қорғалмаған. Тек осы браузерге арналған. Жария сайтқа өзгеріс енгізбейді.</p>
+      <p class="eyebrow">Клиент жағындағы демо-құрал</p>
+      <h2 id="adminTitle">Жергілікті контент редакторы</h2>
+      <p class="admin-warning">Бұл диалог тек осы браузердегі демо деректерін өңдейді және жария дерекқорды өзгертпейді.</p>
       <div class="admin-stats" id="adminStats"></div>
       <form class="form admin-form" id="adminItemForm">
         <label for="adminCollection">Материал түрі</label>

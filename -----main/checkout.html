@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Тапсырыс — MamanBol</title>
+  <link rel="stylesheet" href="style.css"><script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header"><div class="container header-inner"><a class="logo" href="MamanBol.html">Maman<span class="logo-accent">Bol</span></a><nav class="main-nav" id="mainNav"><a href="cart.html">Себет</a><a href="checkout.html" aria-current="page">Тапсырыс</a></nav><button class="theme-toggle button button-ghost" type="button" data-theme-toggle>Тақырып</button></div></header>
+  <main id="main" class="section section-tinted"><div class="container checkout-layout">
+    <section><div class="section-heading" style="text-align:left"><p class="eyebrow">ЖЕТКІЗУ ДЕРЕКТЕРІ</p><h1 class="page-title">Тапсырыс рәсімдеу</h1></div>
+      <form class="form" id="checkoutForm" novalidate>
+        <label for="checkoutName">Аты-жөні</label><input id="checkoutName" name="customerName" maxlength="80" required>
+        <label for="checkoutPhone">Телефон</label><input id="checkoutPhone" name="phone" type="tel" maxlength="24" required>
+        <label for="checkoutEmail">Email</label><input id="checkoutEmail" name="email" type="email" maxlength="254" required>
+        <label for="checkoutAddress">Жеткізу мекенжайы немесе pickup мәліметі</label><textarea id="checkoutAddress" name="address" rows="4" maxlength="300" required></textarea>
+        <button class="button button-primary" type="submit">Тапсырысты сақтау</button>
+        <p class="form-message" id="checkoutMessage" aria-live="polite"></p>
+      </form>
+    </section>
+    <aside class="checkout-summary"><h2>Сомасы</h2><div id="checkoutItems"></div><strong id="checkoutTotal">0 ₸</strong><p class="admin-warning">Нақты төлем провайдері әлі қосылмаған. Тапсырыс pending күйінде сақталады.</p></aside>
+  </div></main>
+</body>
+</html>

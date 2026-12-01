@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE_NAME = "mamanbol-shell-v5";
+const CACHE_NAME = "mamanbol-shell-v7";
 const SHELL_FILES = [
   "./",
   "./index.html",
@@ -13,6 +13,9 @@ const SHELL_FILES = [
   "./profession.html",
   "./profile.html",
   "./tests.html",
+  "./about.html",
+  "./institutions.html",
+  "./shop.html",
   "./style.css",
   "./script.js",
   "./manifest.webmanifest",

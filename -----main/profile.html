@@ -34,13 +34,17 @@
       <div class="section-heading">
         <p class="eyebrow">ЖЕКЕ ОРЫН</p>
         <h1 class="page-title">Оқушы профилі</h1>
-        <p>Профиль және прогресс тек осы браузерде сақталады. Құпиясөз, мектеп атауы, телефон нөмірі сияқты деректерді енгізбе.</p>
+        <p>Аккаунтқа кірген кезде профиль және тест нәтижелері серверде сақталады. Бұл құрылғыда резервтік профиль деректері де қалады.</p>
       </div>
       <section class="profile-panel">
         <h2>Профиль мәліметтері</h2>
         <form class="form" id="profileForm">
           <label for="profileName">Атың (міндетті емес)</label>
           <input id="profileName" name="name" maxlength="60" autocomplete="off">
+          <label for="profilePhone">Телефон нөмірі</label>
+          <input id="profilePhone" name="phone" type="tel" maxlength="24" placeholder="+7 700 000 00 00">
+          <label for="profileAvatar">Аватар сілтемесі (https)</label>
+          <input id="profileAvatar" name="avatarUrl" type="url" maxlength="500" placeholder="https://example.com/avatar.jpg">
           <label for="profileGrade">Сыныбың (міндетті емес)</label>
           <select id="profileGrade" name="grade"><option value="">Көрсетпеу</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option></select>
           <label for="profileInterests">Қызығушылықтарың (міндетті емес)</label>
@@ -49,6 +53,21 @@
           <p class="form-message" id="profileMessage" aria-live="polite"></p>
         </form>
         <button class="text-button" type="button" id="clearProfileData">Осы браузердегі деректерді өшіру</button>
+        <button class="text-button" type="button" id="logoutAccountButton">Аккаунттан шығу</button>
+        <button class="text-button" type="button" id="deleteAccountButton">Аккаунтты өшіру</button>
+      </section>
+      <section class="profile-panel">
+        <h2>Құпиясөзді өзгерту</h2>
+        <form class="form" id="passwordChangeForm" novalidate>
+          <label for="currentPassword">Ағымдағы құпиясөз</label>
+          <input id="currentPassword" name="currentPassword" type="password" minlength="8" autocomplete="current-password" required>
+          <label for="newPassword">Жаңа құпиясөз</label>
+          <input id="newPassword" name="newPassword" type="password" minlength="12" autocomplete="new-password" required>
+          <label for="confirmNewPassword">Жаңа құпиясөзді қайтала</label>
+          <input id="confirmNewPassword" name="confirmNewPassword" type="password" minlength="12" autocomplete="new-password" required>
+          <button class="button button-primary" type="submit">Құпиясөзді сақтау</button>
+          <p class="form-message" id="passwordChangeMessage" aria-live="polite"></p>
+        </form>
       </section>
       <section class="profile-panel">
         <h2>Қызығушылықтар</h2>
@@ -77,8 +96,16 @@
         <h2>Даму жоспары</h2>
         <div id="profilePlan"><p>Даму жоспары әзірге жоқ.</p></div>
       </section>
+      <section class="profile-panel">
+        <h2>Premium және төлемдер</h2>
+        <div id="profileBilling"><p>Жазылым деректері жүктелуде…</p></div>
+      </section>
+      <section class="profile-panel">
+        <h2>Тапсырыстар тарихы</h2>
+        <div id="profileOrders"><p>Тапсырыс деректері жүктелуде…</p></div>
+      </section>
       <p class="admin-warning">
-        Нақты аккаунтпен қауіпсіз синхрондау қосылмаған. Бұл беттегі ақпарат осы құрылғыда ғана қалады және басқа құрылғылардан көрінбейді.
+        Аккаунтқа кірмесең профиль мен прогресс тек осы браузерде қалады. Аккаунтқа кірген кезде тест нәтижелері серверлік профильмен синхрондалуы мүмкін.
       </p>
     </div>
   </main>
